@@ -2,7 +2,7 @@
 
 Compares Avalonia UI work on seven .NET WebAssembly runtimes and two Avalonia versions. See the [results page](../benchmarks/index.html).
 
-The 12 scenarios come from the `avalonia-bench` app in the macro-benchmarks project, which tracks daily .NET builds. This port runs once and keeps only the app, the scenarios and a small runner.
+The 12 scenarios come from the `avalonia-bench` app in the macro-benchmarks project, which tracks daily .NET builds. Its code is under the [MIT license](LICENSE). This port runs once and keeps only the app, the scenarios and a small runner.
 
 ## Scenarios
 
