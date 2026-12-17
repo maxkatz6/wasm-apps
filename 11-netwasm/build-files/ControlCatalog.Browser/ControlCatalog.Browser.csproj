@@ -1,0 +1,28 @@
+<Project Sdk="NetWasm.Sdk/0.17.1">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NetWasmOptimization>Oz</NetWasmOptimization>
+    <NetWasmInitialHeapSizeBytes>134217728</NetWasmInitialHeapSizeBytes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ControlCatalog/ControlCatalog.csproj" />
+    <ProjectReference Include="../../src/Browser/Avalonia.Browser/Avalonia.Browser.csproj" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0" />
+    <PackageReference Include="HarfBuzzSharp" Version="15.0.0.100" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="15.0.0.100" />
+  </ItemGroup>
+  <ItemGroup>
+    <NetWasmJavaScriptModule Include="host/avalonia.js" Module="avalonia" />
+    <NetWasmJavaScriptModule Include="host/storage.js" Module="storage" />
+    <NetWasmJavaScriptModule Include="wwwroot/embed.js" Module="embed.js" />
+    <NetWasmImportModule Include="webgl" />
+    <NativeLibrary Include="native/libavaloniagl.a" NetWasmLibraryName="avaloniagl" WasmTarget="wasm32" />
+  </ItemGroup>
+  <Import Project="WebGLImports.props" />
+</Project>

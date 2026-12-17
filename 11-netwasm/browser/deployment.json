@@ -1,0 +1,264 @@
+{
+  "schemaVersion": 1,
+  "semanticBuildId": "9ce1677e6c2da33779a0ca6bc3ce9be2e76910d8c08cfe48f31cc1c313de0ace",
+  "deploymentKind": "raw",
+  "profile": "netwasm0.1",
+  "target": "wasm32",
+  "featureSet": "none",
+  "executionContract": "netwasm:browser/jsexport@1.0.0",
+  "versions": {
+    "sdk": "0.17.1",
+    "compiler": "0.17.1",
+    "runtime": "0.17.1",
+    "runtimeAbi": "netwasm.runtime.v1",
+    "hosting": "0.17.1",
+    "toolchain": "0.17.1"
+  },
+  "buildFingerprint": "a2309fa79377bbefbfb5be97a0a0a25099d7dae89e7cf343de11e72efac2da5b",
+  "runtimeFeatures": [
+    "local-time"
+  ],
+  "artifacts": [
+    {
+      "relativePath": "ControlCatalog.Browser.raw-adapter.mjs",
+      "role": "raw-adapter",
+      "mediaType": "text/javascript",
+      "sha256": "26330b21b178d19993d5858f1341a95b21a4a95b3233c38e7fb0b6d1ec0f89fc",
+      "schemaVersion": null
+    },
+    {
+      "relativePath": "ControlCatalog.Browser.wasm",
+      "role": "application",
+      "mediaType": "application/wasm",
+      "sha256": "da4a9f434e55c344f35791e9e433d22838a51525fa75ca43b6d219d5a758574f",
+      "schemaVersion": null
+    },
+    {
+      "relativePath": "ControlCatalog.Browser.wasm.type-symbols",
+      "role": "type-symbols",
+      "mediaType": "application/vnd.netwasm.type-symbols;version=1",
+      "sha256": "999e4f5f100a35d535dc86bd166979d07ca502f2dd25ba2ad9f8ca32f3f58226",
+      "schemaVersion": 1
+    },
+    {
+      "relativePath": "interop.json",
+      "role": "interop-manifest",
+      "mediaType": "application/json",
+      "sha256": "9196d0024555da261ce029614646f740eafc08a4526e86fc7471810d1988b65d",
+      "schemaVersion": 1
+    },
+    {
+      "relativePath": "netwasm.page.mjs",
+      "role": "hosting-javascript",
+      "mediaType": "text/javascript",
+      "sha256": "abc2f58ff3e7339541efada54e840dbc82a336b04cfd9cd927dd7f221a3638f5",
+      "schemaVersion": null
+    },
+    {
+      "relativePath": "runtime-layout.json",
+      "role": "runtime-layout",
+      "mediaType": "application/json",
+      "sha256": "93028da4f5e57c719b4dcbc616ac2438c8a10c41bc6ab02cc274d73bd4264d4f",
+      "schemaVersion": 1
+    }
+  ],
+  "requiredImportModules": [
+    "wasi:cli/environment@0.3.2",
+    "wasi:cli/exit@0.3.2",
+    "wasi:cli/stderr@0.3.2",
+    "wasi:cli/stdout@0.3.2",
+    "wasi:clocks/monotonic-clock@0.3.2",
+    "wasi:clocks/system-clock@0.3.2",
+    "wasi:filesystem/preopens@0.3.2",
+    "wasi:filesystem/types@0.3.2",
+    "wasi:random/random@0.3.2"
+  ],
+  "requiredImports": [
+    {
+      "interface": "wasi:cli/environment@0.3.2",
+      "name": "get-environment",
+      "parameters": [],
+      "results": [
+        "list\u003Ctuple\u003Cstring,string\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:cli/environment@0.3.2",
+      "name": "get-initial-cwd",
+      "parameters": [],
+      "results": [
+        "option\u003Cstring\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:cli/exit@0.3.2",
+      "name": "exit-with-code",
+      "parameters": [
+        "u8"
+      ],
+      "results": []
+    },
+    {
+      "interface": "wasi:cli/stderr@0.3.2",
+      "name": "write-via-stream",
+      "parameters": [
+        "stream\u003Cu8\u003E"
+      ],
+      "results": [
+        "future\u003Cresult\u003Cunit,wasi:cli/stderr@0.3.2#error-code\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:cli/stdout@0.3.2",
+      "name": "write-via-stream",
+      "parameters": [
+        "stream\u003Cu8\u003E"
+      ],
+      "results": [
+        "future\u003Cresult\u003Cunit,wasi:cli/stdout@0.3.2#error-code\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:clocks/monotonic-clock@0.3.2",
+      "name": "now",
+      "parameters": [],
+      "results": [
+        "wasi:clocks/monotonic-clock@0.3.2#mark"
+      ]
+    },
+    {
+      "interface": "wasi:clocks/monotonic-clock@0.3.2",
+      "name": "wait-for",
+      "parameters": [
+        "wasi:clocks/monotonic-clock@0.3.2#duration"
+      ],
+      "results": []
+    },
+    {
+      "interface": "wasi:clocks/system-clock@0.3.2",
+      "name": "now",
+      "parameters": [],
+      "results": [
+        "wasi:clocks/system-clock@0.3.2#instant"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/preopens@0.3.2",
+      "name": "get-directories",
+      "parameters": [],
+      "results": [
+        "list\u003Ctuple\u003Cown\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E,string\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.create-directory-at",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "string"
+      ],
+      "results": [
+        "result\u003Cunit,wasi:filesystem/types@0.3.2#error-code\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.open-at",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "wasi:filesystem/types@0.3.2#path-flags",
+        "string",
+        "wasi:filesystem/types@0.3.2#open-flags",
+        "wasi:filesystem/types@0.3.2#descriptor-flags"
+      ],
+      "results": [
+        "result\u003Cown\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E,wasi:filesystem/types@0.3.2#error-code\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.read-directory",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E"
+      ],
+      "results": [
+        "tuple\u003Cstream\u003Cwasi:filesystem/types@0.3.2#directory-entry\u003E,future\u003Cresult\u003Cunit,wasi:filesystem/types@0.3.2#error-code\u003E\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.read-via-stream",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "wasi:filesystem/types@0.3.2#filesize"
+      ],
+      "results": [
+        "tuple\u003Cstream\u003Cu8\u003E,future\u003Cresult\u003Cunit,wasi:filesystem/types@0.3.2#error-code\u003E\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.stat",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E"
+      ],
+      "results": [
+        "result\u003Cwasi:filesystem/types@0.3.2#descriptor-stat,wasi:filesystem/types@0.3.2#error-code\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.stat-at",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "wasi:filesystem/types@0.3.2#path-flags",
+        "string"
+      ],
+      "results": [
+        "result\u003Cwasi:filesystem/types@0.3.2#descriptor-stat,wasi:filesystem/types@0.3.2#error-code\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.unlink-file-at",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "string"
+      ],
+      "results": [
+        "result\u003Cunit,wasi:filesystem/types@0.3.2#error-code\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "name": "[method]descriptor.write-via-stream",
+      "parameters": [
+        "borrow\u003Cwasi:filesystem/types@0.3.2#descriptor\u003E",
+        "stream\u003Cu8\u003E",
+        "wasi:filesystem/types@0.3.2#filesize"
+      ],
+      "results": [
+        "future\u003Cresult\u003Cunit,wasi:filesystem/types@0.3.2#error-code\u003E\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:random/random@0.3.2",
+      "name": "get-random-bytes",
+      "parameters": [
+        "u64"
+      ],
+      "results": [
+        "list\u003Cu8\u003E"
+      ]
+    },
+    {
+      "interface": "wasi:random/random@0.3.2",
+      "name": "get-random-u64",
+      "parameters": [],
+      "results": [
+        "u64"
+      ]
+    }
+  ],
+  "exports": []
+}
