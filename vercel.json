@@ -1,31 +1,17 @@
 {
   "headers": [
     {
-      "source": "/09-mono-mt/:path*",
+      "source": "/(.*)",
       "headers": [
-        {
-          "key": "Cross-Origin-Opener-Policy",
-          "value": "same-origin"
-        },
         {
           "key": "Cross-Origin-Embedder-Policy",
           "value": "require-corp"
-        }
-      ]
-    },
-    {
-      "source": "/10-mono-mt-aot/:path*",
-      "headers": [
+        },
         {
           "key": "Cross-Origin-Opener-Policy",
           "value": "same-origin"
-        },
-        {
-          "key": "Cross-Origin-Embedder-Policy",
-          "value": "require-corp"
         }
       ]
     }
-  ],
-  "rewrites": []
+  ]
 }
