@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ControlCatalog · Avalonia WebAssembly builds</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fc;color:#142742;font:16px/1.5 system-ui,sans-serif}
+main{max-width:1170px;margin:auto;padding:clamp(28px,6vw,78px) 24px}
+header{display:flex;gap:10px;align-items:center;color:#2454b5;font-weight:650}
+svg{width:28px;height:28px}h1{font-size:clamp(31px,5vw,48px);letter-spacing:-.045em;line-height:1.1;margin:16px 0 12px}
+p{margin:0;color:#52627a}section{margin-top:32px;background:white;border:1px solid #dbe2ed;border-radius:16px;overflow:hidden}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{padding:16px 19px;border-bottom:1px solid #e7ebf3}thead th{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#51617b;background:#edf2fa}
+tbody+tbody tr:first-child>*{border-top:3px solid #dbe2ed}tbody:last-child tr:last-child>*{border-bottom:none}
+a{color:#154fbf;text-underline-offset:4px;text-decoration-color:#aec5ef}a:hover{text-decoration-color:currentColor}
+tbody tr:hover{background:#f6f9ff}tbody th a{text-decoration:none;display:inline-flex;gap:9px;align-items:center}
+tbody th a:hover{text-decoration:underline}span{font-size:13px;font-weight:550;color:#435a7a;background:#edf2fa;padding:2px 8px;border-radius:6px}
+td:first-child{color:#62728b;font-family:monospace}td:nth-child(3),td:nth-child(5){font-family:ui-monospace,monospace;font-size:14px}
+footer{margin:28px 2px;font-size:14px}footer p{margin:8px 0}h2{font-size:18px;margin:0 0 10px}
+@media(max-width:1020px){
+main{padding:30px 14px}thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+table,tbody{display:block}tr{display:grid;grid-template-columns:36px 1fr auto;gap:5px 0;padding:16px 12px;border-bottom:1px solid #e7ebf3}
+th,td{border:0;padding:0}tbody+tbody tr:first-child>*{border:0}tbody+tbody{border-top:3px solid #dbe2ed}
+tbody th{grid-column:2/4}td:nth-child(3),td:nth-child(4),td:nth-child(5){grid-column:2/4}td:last-child{grid-column:2/4}
+td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#52627a;display:inline-block;width:68px}
+}
+</style>
+<main>
+<header><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2058d6"/><path d="m6 19 7-12h2l7 12h-4l-4-7-4 7Z" fill="white"/></svg>Avalonia / WebAssembly</header>
+<h1>ControlCatalog builds</h1>
+<p>Choose WebGL2 or Software2D to open a build. Follow the .NET version or Avalonia commit to view its source revision.</p>
+<section aria-label="Build archive"><table aria-label="ControlCatalog builds, newest first">
+<thead><tr><th>No.</th><th>Name</th><th>.NET runtime</th><th>Avalonia</th><th>Avalonia commit</th><th>Build date</th><th>WebGL2</th><th>Software2D</th></tr></thead>
+<tbody>
+<tr id="build-10"><td>10</td><th scope="row">Mono <span>MT + AOT</span></th>
+<td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
+<td data-label="Avalonia">12.2.2</td>
+<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
+<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="WebGL2"><a href="./10-mono-mt-aot/?RenderingMode=WebGL2">Open</a></td><td data-label="Software2D"><a href="./10-mono-mt-aot/?RenderingMode=Software2D">Open</a></td></tr>
+<tr id="build-09"><td>09</td><th scope="row">Mono <span>MT · Interpreter</span></th>
+<td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
+<td data-label="Avalonia">12.2.2</td>
+<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
+<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="WebGL2"><a href="./09-mono-mt/?RenderingMode=WebGL2">Open</a></td><td data-label="Software2D"><a href="./09-mono-mt/?RenderingMode=Software2D">Open</a></td></tr>
+<tr id="build-08"><td>08</td><th scope="row">Mono <span>AOT</span></th>
+<td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
+<td data-label="Avalonia">12.2.2</td>
+<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
+<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="WebGL2"><a href="./08-mono-aot/?RenderingMode=WebGL2">Open</a></td><td data-label="Software2D"><a href="./08-mono-aot/?RenderingMode=Software2D">Open</a></td></tr>
+<tr id="build-07"><td>07</td><th scope="row">CoreCLR <span>ReadyToRun</span></th>
+<td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/ca7b43d5b624fe038ab701c4801b830261cd1ad4" title="ca7b43d5b624fe038ab701c4801b830261cd1ad4">12.0.0-alpha.1.26616.117</a></td>
+<td data-label="Avalonia">12.2.2</td>
+<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
+<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="WebGL2"><a href="./07-coreclr-r2r/?RenderingMode=WebGL2">Open</a></td><td data-label="Software2D"><a href="./07-coreclr-r2r/?RenderingMode=Software2D">Open</a></td></tr>
+<tr id="build-06"><td>06</td><th scope="row">NativeAOT <span>Experimental</span></th>
+<td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/ca7b43d5b624fe038ab701c4801b830261cd1ad4" title="ca7b43d5b624fe038ab701c4801b830261cd1ad4">12.0.0-alpha.1.26616.117</a></td>
+<td data-label="Avalonia">12.2.2</td>
+<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
+<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="WebGL2"><a href="./06-nativeaot/?RenderingMode=WebGL2">Open</a></td><td data-label="Software2D"><a href="./06-nativeaot/?RenderingMode=Software2D">Open</a></td></tr>
+</tbody>
+<tbody>
+</tbody>
+</table></section>
+<footer><h2>Build history</h2>
+<p>Build notes · <a href="./10-mono-mt-aot/BUILD.md">Build 10</a> · <a href="./09-mono-mt/BUILD.md">Build 09</a> · <a href="./08-mono-aot/BUILD.md">Build 08</a> · <a href="./07-coreclr-r2r/BUILD.md">Build 07</a> · <a href="./06-nativeaot/BUILD.md">Build 06</a></p>
+<p><strong>06–10 · December 2026</strong> &nbsp; Same ControlCatalog sources from Avalonia 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100. Build 06 uses a patched NativeAOT browser host and a compiler workaround for two file I/O methods.</p>
+<p><strong>01–05 · September 2026</strong> &nbsp; The nightly builds report Avalonia 12.2.999 in their assembly metadata. Versions come from Avalonia.Base and System.Private.CoreLib. Dates and order follow the ControlCatalog.Browser WASM timestamps in Pacific time, consistent with the September 13 Git history.</p>
+<p>Builds 03, 09 and 10 require cross-origin isolation for browser threads. Builds 09 and 10 start with a pool of 16 workers. The September and December samples use different Avalonia revisions, so changes between them can reflect both the runtime and the app.</p>
+</footer></main></html>
