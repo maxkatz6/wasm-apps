@@ -4,7 +4,7 @@ A Release build of ControlCatalog compiled to a single WebAssembly module by [Ne
 
 ## Source and toolchain
 
-- [Avalonia](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d) tag `12.2.2`, commit `544998eebf83ef4682b3201b40118a5554f9a69d`. Same sample sources as builds 06–10.
+- [Avalonia](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d) tag `12.2.2`, commit `544998eebf83ef4682b3201b40118a5554f9a69d`. Same sample sources as the other December builds.
 - Windows 11 x64, .NET SDK `11.0.101`, `NetWasm.Sdk` 0.17.1 from nuget.org. NetWasm needs no workload. Its compiler, linker and wasm-opt come from NuGet.
 - Avalonia packages 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100 with their WebAssembly native assets. `Avalonia.Browser` is compiled from source because it needs four small changes.
 - Emscripten 6.0.2 workload packs 11.0.1, used only to generate the WebGL bridge.
@@ -22,7 +22,7 @@ git archive 12.2.2 samples/ControlCatalog samples/ControlCatalog.Browser samples
 cd catalog
 ```
 
-1. Edit `ControlCatalog.csproj` and `MiniMvvm.csproj` as described in the [Mono AOT notes](../08-mono-aot/BUILD.md#prepare-the-sample). Both projects target net10.0 here.
+1. Edit `ControlCatalog.csproj` and `MiniMvvm.csproj` as described in the [Mono AOT notes](../mono-aot/BUILD.md#prepare-the-sample). Both projects target net10.0 here.
 2. Copy [Directory.Build.props](build-files/Directory.Build.props) and [Directory.Build.targets](build-files/Directory.Build.targets) to the root.
 3. Replace `src/Browser/Avalonia.Browser/Avalonia.Browser.csproj` with [this project](build-files/Avalonia.Browser.csproj).
 4. Apply [avalonia-browser.patch](build-files/avalonia-browser.patch) with `git apply --ignore-whitespace`.

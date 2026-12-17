@@ -1,6 +1,6 @@
 # ControlCatalog 12.2.2 with NativeAOT-LLVM on .NET 10
 
-A Release build of ControlCatalog compiled to one WebAssembly module with [NativeAOT-LLVM](https://github.com/dotnet/runtimelab/tree/feature/NativeAOT-LLVM), built on Windows on December 17, 2026. NativeAOT-LLVM is an experimental compiler from dotnet/runtimelab. It is not the NativeAOT browser target of .NET 12 used in [06-nativeaot](../06-nativeaot/BUILD.md).
+A Release build of ControlCatalog compiled to one WebAssembly module with [NativeAOT-LLVM](https://github.com/dotnet/runtimelab/tree/feature/NativeAOT-LLVM), built on Windows on December 17, 2026. NativeAOT-LLVM is an experimental compiler from dotnet/runtimelab. It is not the NativeAOT browser target of .NET 12 used in [nativeaot](../nativeaot/BUILD.md).
 
 WebGL2 and Software2D both work. No C# source changes were needed.
 
@@ -35,7 +35,7 @@ git archive 12.2.2 samples/ControlCatalog samples/ControlCatalog.Browser samples
 cd catalog
 ```
 
-1. Edit `ControlCatalog.csproj` and `MiniMvvm.csproj` as described in the [Mono AOT notes](../08-mono-aot/BUILD.md#prepare-the-sample). Both projects target net10.0 here.
+1. Edit `ControlCatalog.csproj` and `MiniMvvm.csproj` as described in the [Mono AOT notes](../mono-aot/BUILD.md#prepare-the-sample). Both projects target net10.0 here.
 2. Copy `Directory.Build.props`, `Directory.Build.targets`, `nuget.config` and `global.json` to the root.
 3. Replace `samples/ControlCatalog.Browser/ControlCatalog.Browser.csproj` with [this project](build-files/ControlCatalog.Browser.csproj).
 4. Replace `src/Browser/Avalonia.Browser/Avalonia.Browser.csproj` with [this project](build-files/Avalonia.Browser.csproj).
