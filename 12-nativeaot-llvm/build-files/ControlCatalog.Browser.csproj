@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>true</PublishTrimmed>
+    <SelfContained>true</SelfContained>
+    <MSBuildEnableWorkloadResolver>false</MSBuildEnableWorkloadResolver>
+    <DotNetJsApi>true</DotNetJsApi>
+    <DebugType>none</DebugType>
+    <NativeDebugSymbols>false</NativeDebugSymbols>
+    <EmccInitialHeapSize>134217728</EmccInitialHeapSize>
+    <EmccFlags>-O3 -fwasm-exceptions -sSUPPORT_LONGJMP=wasm -sMIN_WEBGL_VERSION=1 -sMAX_WEBGL_VERSION=2 -lGL</EmccFlags>
+    <LlvmCompilerVersion>10.0.0-rc.1.26357.1</LlvmCompilerVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../ControlCatalog/ControlCatalog.csproj" />
+    <ProjectReference Include="../../src/Browser/Avalonia.Browser/Avalonia.Browser.csproj" />
+    <PackageReference Include="Microsoft.DotNet.ILCompiler.LLVM" Version="$(LlvmCompilerVersion)" />
+    <PackageReference Include="runtime.$(NETCoreSdkPortableRuntimeIdentifier).Microsoft.DotNet.ILCompiler.LLVM" Version="$(LlvmCompilerVersion)" />
+    <PackageReference Include="Avalonia.Themes.Fluent" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" Version="12.2.2" />
+    <PackageReference Include="SkiaSharp" Version="4.159.0" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="4.159.0" GeneratePathProperty="true" />
+    <PackageReference Include="HarfBuzzSharp" Version="15.0.0.100" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="15.0.0.100" GeneratePathProperty="true" />
+  </ItemGroup>
+  <!-- The SkiaSharp and HarfBuzzSharp packages add these only for Microsoft.NET.Sdk.WebAssembly projects. -->
+  <PropertyGroup>
+    <SkiaNativeDir>$(PkgSkiaSharp_NativeAssets_WebAssembly)/buildTransitive/netstandard1.0/</SkiaNativeDir>
+    <HarfBuzzNativeDir>$(PkgHarfBuzzSharp_NativeAssets_WebAssembly)/buildTransitive/netstandard1.0/</HarfBuzzNativeDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <EmccExportedRuntimeMethod Include="GL" />
+    <UnmanagedEntryPointsAssembly Include="Avalonia.Browser" />
+    <DirectPInvoke Include="libSkiaSharp;libHarfBuzzSharp" />
+    <NativeLibrary Include="$(SkiaNativeDir)libSkiaSharp.a/3.1.56/st,simd/libSkiaSharp.a" />
+    <NativeLibrary Include="$(HarfBuzzNativeDir)libHarfBuzzSharp.a/3.1.56/st,simd/libHarfBuzzSharp.a" />
+  </ItemGroup>
+</Project>

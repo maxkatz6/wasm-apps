@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Version>12.2.2</Version>
+    <NoWarn>$(NoWarn);CA1416;CS1591</NoWarn>
+    <EnableDefaultItems>false</EnableDefaultItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="**/*.cs" Exclude="obj/**;bin/**;webapp/**" />
+    <Compile Include="../../Shared/RawEventGrouping.cs" Link="RawEventGrouping.cs" />
+    <SupportedPlatform Remove="@(SupportedPlatform)" />
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Avalonia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.Skia" Version="12.2.2" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="12.2.2" />
+    <PackageReference Include="Microsoft.DotNet.ILCompiler.LLVM" Version="10.0.0-rc.1.26357.1" ExcludeAssets="all" PrivateAssets="all" GeneratePathProperty="true" />
+  </ItemGroup>
+  <!-- NativeAOT-LLVM finds JSExport methods only when its own generator produced the interop code. -->
+  <Target Name="UseLlvmJSInteropGenerator" AfterTargets="ResolveTargetingPackAssets">
+    <ItemGroup>
+      <Analyzer Remove="@(Analyzer)" Condition="'%(Filename)' == 'Microsoft.Interop.JavaScript.JSImportGenerator'" />
+      <Analyzer Include="$(PkgMicrosoft_DotNet_ILCompiler_LLVM)/build/Microsoft.Interop*.dll" />
+    </ItemGroup>
+  </Target>
+</Project>

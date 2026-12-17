@@ -1,0 +1,12 @@
+<Project>
+  <PropertyGroup>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)build/avalonia.snk</AssemblyOriginatorKeyFile>
+    <Nullable>enable</Nullable>
+    <AvsCurrentTargetFramework>net10.0</AvsCurrentTargetFramework>
+    <SharedAssetsPath>$(MSBuildThisFileDirectory)build/Assets</SharedAssetsPath>
+    <NuGetAudit>false</NuGetAudit>
+    <LangVersion>preview</LangVersion>
+  </PropertyGroup>
+</Project>
