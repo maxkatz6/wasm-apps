@@ -15,7 +15,7 @@ tbody+tbody tr:first-child>*{border-top:3px solid #dbe2ed}tbody:last-child tr:la
 a{color:#154fbf;text-underline-offset:4px;text-decoration-color:#aec5ef}a:hover{text-decoration-color:currentColor}
 tbody tr:hover{background:#f6f9ff}tbody th a{text-decoration:none;display:inline-flex;gap:9px;align-items:center}
 tbody th a:hover{text-decoration:underline}span{font-size:13px;font-weight:550;color:#435a7a;background:#edf2fa;padding:2px 8px;border-radius:6px}
-td:nth-child(3),td:nth-child(5){font-family:ui-monospace,monospace;font-size:14px}
+td:nth-child(3),td:nth-child(4){font-family:ui-monospace,monospace;font-size:14px}
 footer{margin:28px 2px;font-size:14px}footer p{margin:8px 0}h2{font-size:18px;margin:0 0 10px}
 @media(max-width:1020px){
 main{padding:30px 14px}thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
@@ -28,35 +28,30 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 <main>
 <header><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#2058d6"/><path d="m6 19 7-12h2l7 12h-4l-4-7-4 7Z" fill="white"/></svg>Avalonia / WebAssembly</header>
 <h1>ControlCatalog builds</h1>
-<p>Choose Open to run a build with WebGL2. Follow the .NET version or Avalonia commit to view its source revision.</p>
+<p>Choose Open to run a build with WebGL2. Follow the .NET or Avalonia version to view its source revision.</p>
 <section aria-label="Build archive"><table aria-label="ControlCatalog builds">
-<thead><tr><th>Name</th><th>WebGL2</th><th>.NET runtime</th><th>Avalonia</th><th>Avalonia commit</th><th>Build date</th><th>Build notes</th></tr></thead>
+<thead><tr><th>Name</th><th>WebGL2</th><th>.NET runtime</th><th>Avalonia</th><th>Build notes</th></tr></thead>
 <tbody>
 <tr id="coreclr-r2r"><th scope="row">CoreCLR <span>ReadyToRun</span></th><td data-label="WebGL2"><a href="./07-coreclr-r2r/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/ca7b43d5b624fe038ab701c4801b830261cd1ad4" title="ca7b43d5b624fe038ab701c4801b830261cd1ad4">12.0.0-alpha.1.26616.117</a></td>
-<td data-label="Avalonia">12.2.2</td>
-<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
-<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="Build notes"><a href="./07-coreclr-r2r/BUILD.md">BUILD.md</a></td></tr>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./07-coreclr-r2r/BUILD.md">BUILD.md</a></td></tr>
 <tr id="nativeaot"><th scope="row">NativeAOT <span>Experimental</span></th><td data-label="WebGL2"><a href="./06-nativeaot/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/ca7b43d5b624fe038ab701c4801b830261cd1ad4" title="ca7b43d5b624fe038ab701c4801b830261cd1ad4">12.0.0-alpha.1.26616.117</a></td>
-<td data-label="Avalonia">12.2.2</td>
-<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
-<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="Build notes"><a href="./06-nativeaot/BUILD.md">BUILD.md</a></td></tr>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./06-nativeaot/BUILD.md">BUILD.md</a></td></tr>
 <tr id="netwasm"><th scope="row">NetWasm <span>Experimental</span></th><td data-label="WebGL2"><a href="./11-netwasm/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/zion-sati/NetWasm/releases/tag/v0.17.1" title="NetWasm.Sdk 0.17.1, built with .NET SDK 11.0.101">NetWasm 0.17.1</a></td>
-<td data-label="Avalonia">12.2.2</td>
-<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
-<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="Build notes"><a href="./11-netwasm/BUILD.md">BUILD.md</a></td></tr>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./11-netwasm/BUILD.md">BUILD.md</a></td></tr>
 <tr id="mono-aot"><th scope="row">Mono <span>AOT</span></th><td data-label="WebGL2"><a href="./08-mono-aot/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
-<td data-label="Avalonia">12.2.2</td>
-<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
-<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="Build notes"><a href="./08-mono-aot/BUILD.md">BUILD.md</a></td></tr>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./08-mono-aot/BUILD.md">BUILD.md</a></td></tr>
 <tr id="mono-mt-aot"><th scope="row">Mono <span>MT + AOT</span></th><td data-label="WebGL2"><a href="./10-mono-mt-aot/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
-<td data-label="Avalonia">12.2.2</td>
-<td data-label="Commit"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">544998eebf</a></td>
-<td data-label="Date"><time datetime="2026-12-17">2026-12-17</time></td><td data-label="Build notes"><a href="./10-mono-mt-aot/BUILD.md">BUILD.md</a></td></tr>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./10-mono-mt-aot/BUILD.md">BUILD.md</a></td></tr>
 </tbody>
 </table></section>
 <footer><h2>Build notes</h2>
