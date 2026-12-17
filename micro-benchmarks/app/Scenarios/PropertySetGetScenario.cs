@@ -7,8 +7,8 @@ namespace AvaloniaBench.Scenarios;
 
 /// <summary>
 /// Property system stress on plain <see cref="AvaloniaObject"/>s (no visuals, no layout):
-/// per object, replace a styled value at style priority and set it at local priority, set a direct property, set/clear a
-/// reference-type styled property, and read values back. Change notifications go through
+/// per object, replace a styled value at style priority and set it at local priority, set a direct
+/// property, set/clear a reference-type styled property, and read values back. Change notifications go through
 /// <see cref="AvaloniaObject.OnPropertyChanged"/>. Reports property operations per second.
 /// </summary>
 public sealed class PropertySetGetScenario : BenchScenario

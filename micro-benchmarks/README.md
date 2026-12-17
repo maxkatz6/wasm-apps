@@ -75,4 +75,4 @@ $env:CHROME = 'C:\path\to\chrome.exe'
 ./run.ps1 -Rounds 3
 ```
 
-Each round opens every build in a new browser and takes 5 samples of 1 second per scenario (2 seconds for frame scenarios) after one warm-up sample. `SCENARIOS`, `SAMPLES` and `SAMPLE_MS` change this. `results.json` has 3 full rounds, plus 4 more rounds of `virtualized-scroll` and `control-templates`, which vary most because of garbage collection. You can also open a build and call `await avaloniaBench.run('hit-test')` in the console.
+Each round opens every build in a new browser and takes 5 samples of 1 second per scenario (2 seconds for frame scenarios) after one warm-up sample. `virtualized-scroll`, `control-templates` and `styles-attach` allocate a lot, so garbage collection changes their speed from second to second. They use 10 warm-up samples and 20 measured samples. The results page shows the mean of the samples, then the median of the rounds. `SCENARIOS`, `SAMPLES` and `SAMPLE_MS` change this. You can also open a build and call `await avaloniaBench.run('hit-test')` in the console.

@@ -1,13 +1,17 @@
 // Runs every scenario in every build and stores the samples.
 // usage: node run.mjs <rounds> <out.json> [build...]        (default: every directory in site/)
-// Options (environment): CHROME (required), SCENARIOS=a,b  SAMPLES=5  SAMPLE_MS=1000
+// Options (environment): CHROME (required), SCENARIOS=a,b  SAMPLES=n  SAMPLE_MS=1000
 // A crashed scenario is stored as an error and tried again, at most 3 times. Each build and round uses a new browser. The build order rotates every round, so slow drift does not favor one build.
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
 
-const { CHROME, SCENARIOS, SAMPLES = 5, SAMPLE_MS = 1000 } = process.env;
+const { CHROME, SCENARIOS, SAMPLES, SAMPLE_MS = 1000 } = process.env;
+
+// These allocate so much that garbage collection changes the speed from second to second. They settle after about 10 seconds.
+const allocating = new Set(['virtualized-scroll', 'control-templates', 'styles-attach']);
+
 if (!CHROME) throw new Error('Set CHROME to the Chromium or Chrome executable.');
 const [rounds = 1, out = 'results.json', ...selected] = process.argv.slice(2);
 const site = path.join(import.meta.dirname, 'site');
@@ -62,13 +66,14 @@ for (let round = 0; round < +rounds; round++) {
     for (const { name, kind } of scenarios) for (let attempt = 0; attempt < 3; attempt++) {
       log.length = 0;
       const frames = kind === 'frames';
-      const options = { samples: +SAMPLES, sampleMs: frames ? SAMPLE_MS * 2 : +SAMPLE_MS };
+      const long = allocating.has(name);
+      const options = { warmup: long ? 10 : 1, samples: +(SAMPLES ?? (long ? 20 : 5)), sampleMs: frames ? SAMPLE_MS * 2 : +SAMPLE_MS };
       const result = { round, build, scenario: name, kind };
       try {
         if (!session) session = await open(build, log);
         const run = session.page.evaluate(([n, o]) => avaloniaBench.run(n, o), [name, options]);
-        const values = await withTimeout(run, 30000 + options.sampleMs * (options.samples + 1) * 4, name);
-        result.warmup = values.shift();
+        const values = await withTimeout(run, 30000 + options.sampleMs * (options.samples + options.warmup) * 4, name);
+        result.warmup = values.splice(0, options.warmup);
         result.samples = values;
       } catch (e) {
         result.error = e.message.slice(0, 2000);
@@ -81,7 +86,7 @@ for (let round = 0; round < +rounds; round++) {
       fs.writeFileSync(out, JSON.stringify(results));
       const sorted = [...(result.samples ?? [])].sort((a, b) => a - b);
       console.log(round, build.padEnd(28), name.padEnd(22), result.error ? `FAILED ${result.error.slice(0, 300)}`
-        : `${sorted[sorted.length >> 1].toPrecision(5)} (${sorted[0].toPrecision(4)} to ${sorted.at(-1).toPrecision(4)}, warm-up ${result.warmup.toPrecision(4)})`, result.log ? 'log: ' + result.log[0].slice(0, 200) : '');
+        : `${sorted[sorted.length >> 1].toPrecision(5)} (${sorted[0].toPrecision(4)} to ${sorted.at(-1).toPrecision(4)}, warm-up ${result.warmup[0].toPrecision(4)})`, result.log ? 'log: ' + result.log[0].slice(0, 200) : '');
       if (!result.error) break;
     }
     await session?.browser.close().catch(() => {});

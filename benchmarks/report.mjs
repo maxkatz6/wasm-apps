@@ -10,6 +10,7 @@ const median = values => {
   const mid = s.length >> 1;
   return s.length % 2 ? s[mid] : (s[mid - 1] + s[mid]) / 2;
 };
+const mean = values => values.reduce((sum, x) => sum + x, 0) / values.length;
 const geomean = values => Math.exp(values.reduce((sum, x) => sum + Math.log(x), 0) / values.length);
 const number = value => value >= 1e6 ? `${(value / 1e6).toPrecision(3)} M` : value >= 100 ? Math.round(value).toLocaleString('en-US') : value.toPrecision(3);
 const badge = ([name, tag]) => `${name} <span>${tag}</span>`;
@@ -93,7 +94,7 @@ const runs = read('../micro-benchmarks/results.json');
 const cells = new Map();
 for (const run of runs.filter(r => r.samples)) {
   const key = `${run.build}/${run.scenario}`;
-  cells.set(key, [...(cells.get(key) ?? []), median(run.samples)]);
+  cells.set(key, [...(cells.get(key) ?? []), mean(run.samples)]);
 }
 const value = (runtime, version, scenario) => median(cells.get(`${runtime}-${version}/${scenario}`));
 const spread = (runtime, version, scenario) => {
@@ -101,8 +102,7 @@ const spread = (runtime, version, scenario) => {
   return (Math.max(...rounds) - Math.min(...rounds)) / median(rounds) * 100;
 };
 const names = Object.keys(scenarios), ids = Object.keys(runtimes);
-const roundCounts = [...cells.values()].map(x => x.length);
-const microRounds = `${Math.min(...roundCounts)} to ${Math.max(...roundCounts)}`;
+const microRounds = new Set(runs.map(r => r.round)).size;
 const failures = ids.map(id => [id, runs.filter(r => r.error && r.build.startsWith(`${id}-1`)).length, runs.filter(r => r.build.startsWith(`${id}-1`)).length]).filter(x => x[1]);
 
 // One blue ramp: darker means closer to the fastest runtime in the row.
@@ -171,7 +171,7 @@ ${catalogTable(catalogColumns, build => badge(catalogBuilds[build]))}
 </table></section>
 
 <h2 id="micro-benchmarks">Micro-benchmarks: runtimes on Avalonia ${current}</h2>
-<p>Operations or frames per second, and the share of the fastest runtime in the row. Higher is better, darker is faster. Median of ${microRounds} rounds with 5 samples each.</p>
+<p>Operations or frames per second, and the share of the fastest runtime in the row. Higher is better, darker is faster. Median of ${microRounds} rounds.</p>
 <section aria-label="Micro-benchmark results" tabindex="0"><table class="heat">
 ${speedTable}
 </table></section>
