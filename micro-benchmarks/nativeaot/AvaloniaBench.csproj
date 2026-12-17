@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net12.0</TargetFramework>
+    <RuntimeFrameworkVersion>12.0.0-alpha.1.26616.117</RuntimeFrameworkVersion>
+    <UsingMicrosoftNETSdkWebAssembly>true</UsingMicrosoftNETSdkWebAssembly>
+    <RuntimeIdentifier>browser-wasm</RuntimeIdentifier>
+    <OutputType>Exe</OutputType>
+    <PublishAot>true</PublishAot>
+    <PublishAotUsingRuntimePack>true</PublishAotUsingRuntimePack>
+    <LinkStandardCPlusPlusLibrary>true</LinkStandardCPlusPlusLibrary>
+    <!-- Selects the SIMD builds of Skia and HarfBuzz, as the other runtimes do by default. -->
+    <WasmEnableSIMD>true</WasmEnableSIMD>
+    <WasmInitialHeapSize>134217728</WasmInitialHeapSize>
+    <DisableUnsupportedError>true</DisableUnsupportedError>
+    <EmccLinkOptimizationFlag>-O2</EmccLinkOptimizationFlag>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <Target Name="PatchLink" BeforeTargets="_WasmLinkNative">
+    <Exec Command="node &quot;$(MSBuildThisFileDirectory)link-flags.mjs&quot; &quot;$(_WasmLinkRsp)&quot; &quot;$(MSBuildThisFileDirectory)trap.js&quot;" />
+  </Target>
+</Project>

@@ -1,0 +1,25 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+  <!-- Variants: mono-aot, mono-interpreter (.NET 11 SDK), coreclr-r2r, coreclr-interpreter (.NET 12 SDK). -->
+  <PropertyGroup>
+    <TargetFramework>net$(BundledNETCoreAppTargetFrameworkVersion)</TargetFramework>
+    <WasmInitialHeapSize>134217728</WasmInitialHeapSize>
+    <WasmFingerprintAssets>false</WasmFingerprintAssets>
+    <OverrideHtmlAssetPlaceholders>false</OverrideHtmlAssetPlaceholders>
+    <CompressionEnabled>false</CompressionEnabled>
+    <WasmBuildNative>true</WasmBuildNative>
+    <PublishTrimmed>true</PublishTrimmed>
+    <UseMonoRuntime>$(Variant.StartsWith('mono'))</UseMonoRuntime>
+    <RunAOTCompilation>$(Variant.Equals('mono-aot'))</RunAOTCompilation>
+    <PublishReadyToRun>$(Variant.Equals('coreclr-r2r'))</PublishReadyToRun>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Browser" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <!-- SkiaSharp exports WebGPU functions that do not link with this Emscripten. The benchmark uses WebGL. -->
+  <Target Name="WebGLOnly" BeforeTargets="_WasmWriteLinkRsp">
+    <ItemGroup>
+      <EmccExportedRuntimeMethod Remove="WebGPU" />
+      <EmccExportedFunction Remove="_wgpuTextureRelease;_wgpuCreateInstance" />
+    </ItemGroup>
+  </Target>
+</Project>

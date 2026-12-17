@@ -167,3 +167,7 @@ This ZIP repackages the earlier local build. Strip the www/ prefix, move dotnet.
 ## Startup check
 
 Serve the extracted directory over HTTP with index.html at the site root and .wasm files served as application/wasm. The check used the extracted ZIP under a URL subdirectory. Headless Chromium rendered the home screen with WebGL 2 through SwiftShader. Validation covered startup and the first visible screen only.
+
+## Skia without SIMD
+
+This project does not set `WasmEnableSIMD`, so the SkiaSharp and HarfBuzzSharp packages select archives without SIMD. The other builds use the SIMD archives. In the [micro-benchmarks](../micro-benchmarks/README.md), `<WasmEnableSIMD>true</WasmEnableSIMD>` selected the SIMD archives and made CPU drawing about 45% faster. The next rebuild should set it.

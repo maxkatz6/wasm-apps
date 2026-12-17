@@ -1,0 +1,27 @@
+<Project>
+  <PropertyGroup>
+    <AvaloniaVersion Condition="'$(AvaloniaVersion)' == ''">12.2.2</AvaloniaVersion>
+    <SkiaSharpVersion>4.159.0</SkiaSharpVersion>
+    <HarfBuzzSharpVersion>15.0.0.100</HarfBuzzSharpVersion>
+    <AssemblyName>AvaloniaBench</AssemblyName>
+    <RootNamespace>AvaloniaBench</RootNamespace>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <NuGetAudit>false</NuGetAudit>
+    <!-- Every variant gets its own output, so builds for different runtimes and versions can live side by side. -->
+    <Variant Condition="'$(Variant)' == ''">default</Variant>
+    <VariantDir>$(Variant)-$(AvaloniaVersion)</VariantDir>
+    <BaseIntermediateOutputPath>obj/$(VariantDir)/</BaseIntermediateOutputPath>
+    <BaseOutputPath>bin/$(VariantDir)/</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(MSBuildProjectName)' == 'AvaloniaBench'">
+    <Compile Include="$(MSBuildThisFileDirectory)app/**/*.cs" LinkBase="app" />
+    <PackageReference Include="SkiaSharp" Version="$(SkiaSharpVersion)" />
+    <PackageReference Include="SkiaSharp.NativeAssets.WebAssembly" Version="$(SkiaSharpVersion)" GeneratePathProperty="true" />
+    <PackageReference Include="HarfBuzzSharp" Version="$(HarfBuzzSharpVersion)" />
+    <PackageReference Include="HarfBuzzSharp.NativeAssets.WebAssembly" Version="$(HarfBuzzSharpVersion)" GeneratePathProperty="true" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,19 @@
+<Project Sdk="NetWasm.Sdk/0.17.1">
+  <PropertyGroup>
+    <TargetFramework>net10.0-netwasm</TargetFramework>
+    <OutputType>JsModule</OutputType>
+    <!-- The default is Oz, which optimizes for size. O3 fails to compile (NW1011). -->
+    <NetWasmOptimization Condition="'$(NetWasmOptimization)' == ''">O2</NetWasmOptimization>
+    <NetWasmInitialHeapSizeBytes>134217728</NetWasmInitialHeapSizeBytes>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../avalonia-browser/Avalonia.Browser.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <NetWasmJavaScriptModule Include="host/$(AvaloniaVersion)/avalonia.js" Module="avalonia" />
+    <NetWasmJavaScriptModule Include="host/$(AvaloniaVersion)/storage.js" Module="storage" />
+    <NetWasmImportModule Include="webgl" />
+    <NativeLibrary Include="native/libavaloniagl.a" NetWasmLibraryName="avaloniagl" WasmTarget="wasm32" />
+  </ItemGroup>
+  <Import Project="WebGLImports.props" />
+</Project>

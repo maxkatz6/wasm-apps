@@ -1,0 +1,9 @@
+bin/
+obj/
+site/
+node_modules/
+profiles/
+package-lock.json
+*.log
+avalonia-browser/src/
+netwasm/host/

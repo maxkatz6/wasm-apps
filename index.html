@@ -16,6 +16,7 @@ a{color:#154fbf;text-underline-offset:4px;text-decoration-color:#aec5ef}a:hover{
 tbody tr:hover{background:#f6f9ff}tbody th a{text-decoration:none;display:inline-flex;gap:9px;align-items:center}
 tbody th a:hover{text-decoration:underline}span{font-size:13px;font-weight:550;color:#435a7a;background:#edf2fa;padding:2px 8px;border-radius:6px}
 td:nth-child(3),td:nth-child(4){font-family:ui-monospace,monospace;font-size:14px}
+.bench td{font:inherit;font-variant-numeric:tabular-nums}.bench th,.bench td{padding:13px 19px}section+h2{font-size:22px;margin:44px 0 6px}
 footer{margin:28px 2px;font-size:14px}footer p{margin:8px 0}h2{font-size:18px;margin:0 0 10px}
 @media(max-width:1020px){
 main{padding:30px 14px}thead{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
@@ -23,6 +24,7 @@ table,tbody{display:block}tr{display:grid;gap:5px 0;padding:16px 12px;border-bot
 th,td{border:0;padding:0}tbody+tbody tr:first-child>*{border:0}tbody+tbody{border-top:3px solid #dbe2ed}
 
 td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#52627a;display:inline-block;width:68px}
+.bench th,.bench td{padding:0}.bench td[data-label]::before{width:150px}
 }
 </style>
 <main>
@@ -57,6 +59,21 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
 <td data-label="Build notes"><a href="./mono-mt-aot/BUILD.md">BUILD.md</a></td></tr>
 </tbody>
+</table></section>
+<h2 id="benchmarks">Benchmarks</h2>
+<p>Median results in headless Chromium on one desktop PC with a 100 Mbps connection. Lower is better. See <a href="./benchmarks/">all results and how they were measured</a>, including micro-benchmarks on seven runtimes.</p>
+<section class="bench" aria-label="Benchmark summary"><table>
+<!-- benchmarks:start -->
+<thead><tr><th>Name</th><th>First frame</th><th>First frame, cached</th><th>Download</th><th>JS heap</th><th>WASM memory</th><th>Tour CPU</th><th>Idle CPU</th></tr></thead>
+<tbody>
+<tr><th scope="row">CoreCLR <span>ReadyToRun</span></th><td data-label="First frame">3.77 s</td><td data-label="First frame, cached">0.94 s</td><td data-label="Download">35.8 MB</td><td data-label="JS heap">10.9 MB</td><td data-label="WASM memory">184 MiB</td><td data-label="Tour CPU">5.0 s</td><td data-label="Idle CPU">17%</td></tr>
+<tr><th scope="row">NativeAOT</th><td data-label="First frame"><strong>3.05 s</strong></td><td data-label="First frame, cached"><strong>0.52 s</strong></td><td data-label="Download">30.6 MB</td><td data-label="JS heap"><strong>5.9 MB</strong></td><td data-label="WASM memory">184 MiB</td><td data-label="Tour CPU"><strong>3.9 s</strong></td><td data-label="Idle CPU">14%</td></tr>
+<tr><th scope="row">NativeAOT-LLVM</th><td data-label="First frame">3.09 s</td><td data-label="First frame, cached"><strong>0.52 s</strong></td><td data-label="Download">30.9 MB</td><td data-label="JS heap">6.2 MB</td><td data-label="WASM memory"><strong>154 MiB</strong></td><td data-label="Tour CPU"><strong>3.9 s</strong></td><td data-label="Idle CPU"><strong>13%</strong></td></tr>
+<tr><th scope="row">NetWasm</th><td data-label="First frame">3.50 s</td><td data-label="First frame, cached">1.25 s</td><td data-label="Download"><strong>29.5 MB</strong></td><td data-label="JS heap">8.7 MB</td><td data-label="WASM memory">161 MiB</td><td data-label="Tour CPU">5.0 s</td><td data-label="Idle CPU">15%</td></tr>
+<tr><th scope="row">Mono <span>AOT</span></th><td data-label="First frame">4.02 s</td><td data-label="First frame, cached">1.01 s</td><td data-label="Download">35.3 MB</td><td data-label="JS heap">12.2 MB</td><td data-label="WASM memory">221 MiB</td><td data-label="Tour CPU">5.4 s</td><td data-label="Idle CPU">18%</td></tr>
+<tr><th scope="row">Mono <span>MT + AOT</span></th><td data-label="First frame">3.97 s</td><td data-label="First frame, cached">1.65 s</td><td data-label="Download">35.5 MB</td><td data-label="JS heap">6.7 MB</td><td data-label="WASM memory">266 MiB</td><td data-label="Tour CPU">6.0 s</td><td data-label="Idle CPU">20%</td></tr>
+</tbody>
+<!-- benchmarks:end -->
 </table></section>
 <footer><h2>Build notes</h2>
 <p>All builds use the same ControlCatalog sources from Avalonia 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100.</p>

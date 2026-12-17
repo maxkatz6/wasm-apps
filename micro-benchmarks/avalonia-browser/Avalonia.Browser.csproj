@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The public Avalonia.Browser package does not work with two toolchains:
+       NativeAOT-LLVM needs the interop code from its own source generator, and NetWasm needs a few small source changes. -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Avalonia.Browser</AssemblyName>
+    <RootNamespace>Avalonia.Browser</RootNamespace>
+    <LangVersion>preview</LangVersion>
+    <Version>$(AvaloniaVersion)</Version>
+    <NoWarn>$(NoWarn);CA1416;CS1591</NoWarn>
+    <EnableDefaultItems>false</EnableDefaultItems>
+    <SourceDir>src/$(AvaloniaVersion)/</SourceDir>
+    <SourceDir Condition="'$(Variant)' == 'netwasm'">src/$(AvaloniaVersion)-netwasm/</SourceDir>
+    <SignAssembly>true</SignAssembly>
+    <PublicSign>true</PublicSign>
+    <AssemblyOriginatorKeyFile>$(SourceDir)build/avalonia.snk</AssemblyOriginatorKeyFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(SourceDir)src/**/*.cs" />
+    <SupportedPlatform Remove="@(SupportedPlatform)" />
+    <SupportedPlatform Include="browser" />
+    <PackageReference Include="Avalonia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.Skia" Version="$(AvaloniaVersion)" />
+    <PackageReference Include="Avalonia.HarfBuzz" Version="$(AvaloniaVersion)" />
+  </ItemGroup>
+  <!-- Avalonia.Browser uses internal APIs, which the package's ref assemblies hide. -->
+  <Target Name="UseAvaloniaImplementation" BeforeTargets="CoreCompile">
+    <PropertyGroup>
+      <_AvaloniaPackage>$([MSBuild]::NormalizeDirectory('$(NuGetPackageRoot)', 'avalonia', '$(AvaloniaVersion)'))</_AvaloniaPackage>
+    </PropertyGroup>
+    <ItemGroup>
+      <ReferencePathWithRefAssemblies Remove="$(_AvaloniaPackage)ref/net10.0/*.dll" />
+      <ReferencePathWithRefAssemblies Include="$(_AvaloniaPackage)lib/net10.0/*.dll" />
+    </ItemGroup>
+  </Target>
+  <Import Project="../nativeaot-llvm/JSInteropGenerator.targets" Condition="'$(Variant)' == 'nativeaot-llvm'" />
+</Project>

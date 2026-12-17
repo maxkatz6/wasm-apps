@@ -1,0 +1,26 @@
+<p>Two suites, measured on one desktop PC on December 17, 2026. The first opens the published ControlCatalog builds. The second runs small Avalonia workloads on seven .NET runtimes and two Avalonia versions.</p>
+<ul>
+<li><strong>The two NativeAOT compilers are the fastest.</strong> On Avalonia 12.2.2 NativeAOT-LLVM is 1.7 times and .NET 12 NativeAOT 1.6 times as fast as Mono AOT on average. They also show the first cached frame in about half the time.</li>
+<li><strong>NetWasm is 1.2 times as fast as Mono AOT</strong> on average, but its results vary by scenario. ControlCatalog starts slower with it from cache than with Mono AOT, and some of its features do not work.</li>
+<li><strong>CoreCLR ReadyToRun and Mono AOT are equal on average.</strong> ReadyToRun is faster at layout, animation and hit tests. Mono AOT is faster at scrolling, templates and dispatcher work.</li>
+<li><strong>Interpreters are much slower.</strong> The Mono interpreter runs at 0.29 times the speed of Mono AOT. The CoreCLR interpreter runs at 0.06 times.</li>
+<li><strong>Avalonia 12.2.2 is much faster than 12.0.5 in a few areas.</strong> Hit tests are 24 to 79 times faster. Transform animations gain 20% to 49% on every runtime except the CoreCLR interpreter. Dispatcher posts are 2 to 15 times faster, with the same exception. Virtualized scroll gains 41% and 23% on the two NativeAOT compilers. Layout resize is 5% to 10% slower on four runtimes.</li>
+</ul>
+<!-- method -->
+<h2 id="method">How this was measured</h2>
+<ul>
+<li><strong>Machine:</strong> Core i9-13900KF, GeForce RTX 4090, Windows 11, headless Chromium with WebGL2 on the GPU. The browser ran only on the fast cores, with no builds or other heavy work running. Other hardware and browsers will give different numbers.</li>
+<li><strong>First frame:</strong> time from navigation until the home screen is visible in a browser screencast. The first visit uses an empty profile. The cached visit reopens the same build after a browser restart. No build downloads anything on the cached visit except revalidation requests.</li>
+<li><strong>Download:</strong> Brotli bytes. NetWasm also loads 0.6 MB of type symbols, which are not included.</li>
+<li><strong>Memory:</strong> read after a tour of 10 catalog pages. JS heap covers only the main thread, so Mono MT + AOT uses more than shown. WASM memory of the .NET 12 NativeAOT build ended at 154 MiB in some rounds and 184 MiB in others.</li>
+<li><strong>CPU:</strong> time used by all renderer processes. Tour CPU covers the same scripted tour in every build. Idle CPU is the home screen without input, as a share of one core.</li>
+<li><strong>Micro-benchmarks:</strong> Release builds with the same SkiaSharp 4.159.0 for both Avalonia versions. The frame rate is not limited by the display. Skia drawing runs mostly in Skia's own C++ code, so it differs little between compiled runtimes.</li>
+</ul>
+<h2 id="limits">Known limits</h2>
+<ul>
+<li><strong>NativeAOT-LLVM can crash.</strong> ControlCatalog stopped in 1 of 15 tours. That tour is not included in the memory and CPU results. The micro-benchmarks also crashed a few times during testing, but not in the measured rounds. See the <a href="../nativeaot-llvm/BUILD.md">build notes</a>.</li>
+<li><strong>Settings differ between the suites.</strong> The ControlCatalog build with .NET 12 NativeAOT optimizes for size and uses Skia without SIMD. The ControlCatalog build with NetWasm also optimizes for size. The micro-benchmark builds use the compiler's default, SIMD Skia, and <code>O2</code> for NetWasm.</li>
+<li><strong>NetWasm results depend on what ran before.</strong> Property inheritance reached about 6,000 changes/s in the normal order, but often 3,700 when it ran directly after control templates. Control templates on Avalonia 12.0.5 varied between 2,900 and 8,400.</li>
+<li><strong>Dispatcher posts on 12.0.5 measure browser timers.</strong> That version schedules work with <code>setTimeout</code>, which browsers delay. Version 12.2.2 uses <code>scheduler.postTask</code>.</li>
+</ul>
+<p>Sources and raw results: <a href="./README.md">ControlCatalog benchmark</a> (<a href="./results.json">results.json</a>) and <a href="../micro-benchmarks/README.md">micro-benchmarks</a> (<a href="../micro-benchmarks/results.json">results.json</a>).</p>

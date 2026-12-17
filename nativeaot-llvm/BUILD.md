@@ -75,3 +75,7 @@ Tested in headless Chromium on Windows with an RTX 4090, served from a subdirect
 - WebGL2 and Software2D both render the home screen with the requested canvas context.
 - The ComboBox, Label and Carousel pages open without exceptions, including key presses on Label and an open drop-down on Carousel.
 - Other pages and other browsers were not tested.
+
+## Known issue: intermittent crash in SkiaSharp
+
+In the [micro-benchmarks](../micro-benchmarks/README.md) with the same compiler, the app sometimes ended with `LockRecursionException: Recursive write lock acquisitions not allowed in this mode`. The exception comes from `SKNativeObject.Dispose`, which takes SkiaSharp's handle lock while it is already held. The likely cause is that the single-threaded runtime runs finalizers during a garbage collection, in the middle of another SkiaSharp call. ControlCatalog also stopped with exit code 1 in 1 of 15 scripted tours. The exception text was not captured there, so the cause is probably but not certainly the same. Reload the page to continue.
