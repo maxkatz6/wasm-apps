@@ -7,8 +7,8 @@ Measures the ControlCatalog builds in this repository from outside, without chan
 - **First frame**: time from navigation until a browser screencast frame shows the home screen. `uncached` uses a new browser profile. `cached` opens the same build again in that profile, after a restart.
 - **Download**: Brotli bytes sent for the uncached visit. NetWasm's `.wasm.type-symbols` file is not counted.
 - **JS heap**: used heap of the main thread after a garbage collection. Workers are not included, so the multithreaded build reports less than it uses.
-- **WASM memory**: size of the WebAssembly memory after the tour.
-- **Tour CPU**: CPU time of all renderer processes during a scripted tour of 10 catalog pages. The tour has fixed waits, so it takes the same time in every build.
+- **WASM memory**: size of the WebAssembly memory after opening 10 catalog pages.
+- **Navigation CPU**: CPU time of all renderer processes while a script opens 10 catalog pages one after another. The script has fixed waits, so it takes the same time in every build.
 - **Idle CPU**: CPU use on the home screen without input, as a percentage of one core.
 
 `server.mjs` imitates the production host: Brotli, ETag revalidation and cross-origin isolation headers. It limits all transfers to 100 Mbps and adds 20 ms per request.

@@ -8,7 +8,7 @@ SHA-256 `30502d9315cf020813e5664bea7822ec1a4f0d9fb2f3d3c6ecdf57f9efa6d58a`
 
 ## Source and toolchain
 
-- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. All three builds used identical sample C#, XAML and AXAML sources.
+- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. All builds on this site use identical sample C#, XAML and AXAML sources.
 - Linux x64, .NET SDK `12.0.100-alpha.1.26616.117`, runtime `12.0.0-alpha.1.26616.117`, matching `wasm-tools` workload and Emscripten 6.0.2 workload packs.
 - Avalonia packages 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100, including the matching WebAssembly native assets.
 - Release, single-threaded, invariant globalization, 128 MiB initial WebAssembly memory.
@@ -162,11 +162,11 @@ const runtime=await dotnet.withConfig({virtualWorkingDirectory:'/',environmentVa
 await runtime.runMain(runtime.getConfig().mainAssemblyName,[location.href]);
 ```
 
-This ZIP repackages the earlier local build. Strip the www/ prefix, move dotnet.* into _framework/ and adjust the main.js import as shown above. This keeps Avalonia's relative asset lookup working under a subdirectory. The compiled WASM is unchanged.
+The site folder repackages the earlier local build. Strip the www/ prefix, move dotnet.* into _framework/ and adjust the main.js import as shown above. This keeps Avalonia's relative asset lookup working under a subdirectory. The compiled WASM is unchanged.
 
 ## Startup check
 
-Serve the extracted directory over HTTP with index.html at the site root and .wasm files served as application/wasm. The check used the extracted ZIP under a URL subdirectory. Headless Chromium rendered the home screen with WebGL 2 through SwiftShader. Validation covered startup and the first visible screen only.
+Serve the extracted directory over HTTP with index.html at the site root and .wasm files served as application/wasm. The check served the site from a URL subdirectory. Headless Chromium rendered the home screen with WebGL 2 through SwiftShader. That check covered startup and the first visible screen only. The [benchmark](../benchmarks/README.md) later opened 10 catalog pages in each of 5 visits on Windows, with WebGL2 on the GPU, without errors.
 
 ## Skia without SIMD
 

@@ -10,7 +10,7 @@ A Release build of ControlCatalog compiled to a single WebAssembly module by [Ne
 - Emscripten 6.0.2 workload packs 11.0.1, used only to generate the WebGL bridge.
 - Release, `NetWasmOptimization=Oz`, single-threaded, invariant globalization, 128 MiB initial memory.
 
-`Oz` is the NetWasm default for Release. `O3` was not practical: `wasm-opt -O3` had not finished a small Avalonia test app after about 40 minutes.
+`Oz` is the NetWasm default for Release. With NetWasmGC, `O2` and `O3` builds of this app stop before the home screen, see the [NetWasmGC build notes](../netwasm-fast/BUILD.md#settings-that-did-not-work). The default collector was not tried at those levels.
 
 ## Prepare the sources
 
@@ -70,6 +70,7 @@ Tested in headless Chromium on Windows with an RTX 4090, served from a subdirect
 
 - WebGL2 and Software2D both render the home screen with the requested canvas context.
 - In WebGL2, an automated pass opened 75 of the 76 catalog pages. It took a screenshot and made a few clicks on each page. It did not test every control. The ComboBox page failed.
+- The [benchmark](../benchmarks/README.md) opened 10 catalog pages in each of 5 visits without errors.
 - Other browsers were not tested.
 
 ## Open issues

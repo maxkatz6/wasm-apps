@@ -8,7 +8,7 @@ SHA-256 `1b02555d3d862a429283235045d06cd7dfd0d14f1133a80abdca22f14362c5a7`
 
 ## Source and toolchain
 
-- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. All three builds used identical sample C#, XAML and AXAML sources.
+- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. All builds on this site use identical sample C#, XAML and AXAML sources.
 - Linux x64, .NET SDK `12.0.100-alpha.1.26616.117`, runtime `12.0.0-alpha.1.26616.117`, matching `wasm-tools` workload and Emscripten 6.0.2 workload packs.
 - Avalonia packages 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100, including the matching WebAssembly native assets.
 - Release, single-threaded, invariant globalization, 128 MiB initial WebAssembly memory.
@@ -106,8 +106,8 @@ cd samples/ControlCatalog.Browser
 dotnet publish --disable-build-servers -c Release -v:n
 ```
 
-Copy the contents of `bin/Release/net12.0/publish/wwwroot/` to the ZIP root, preserving fingerprinted names and directories. Exclude .gz, .br, .map and .pdb files. The host can apply HTTP compression separately.
+Copy the contents of `bin/Release/net12.0/publish/wwwroot/` to the site folder, preserving fingerprinted names and directories. Exclude .gz, .br, .map and .pdb files. The host can apply HTTP compression separately.
 
 ## Startup check
 
-Serve the extracted directory over HTTP with index.html at the site root and .wasm files served as application/wasm. The check used the extracted ZIP under a URL subdirectory. Headless Chromium rendered the home screen with WebGL 2 through SwiftShader. Two nonfatal WebGL warnings concerned the disabled WEBGL_debug_renderer_info extension. Validation covered startup and the first visible screen only.
+Serve the extracted directory over HTTP with index.html at the site root and .wasm files served as application/wasm. The check served the site from a URL subdirectory. Headless Chromium rendered the home screen with WebGL 2 through SwiftShader. Two nonfatal WebGL warnings concerned the disabled WEBGL_debug_renderer_info extension. That check covered startup and the first visible screen only. The [benchmark](../benchmarks/README.md) later opened 10 catalog pages in each of 5 visits on Windows, with WebGL2 on the GPU, without errors.

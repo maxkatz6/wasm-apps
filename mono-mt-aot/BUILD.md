@@ -8,7 +8,7 @@ SHA-256 `c498340f63f71f7950221b7a84331f007af63db9ead99bcdaa2470601933e964`
 
 ## Source and toolchain
 
-- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. The comparison builds used identical sample C#, XAML and AXAML sources.
+- [Avalonia 12.2.2](https://github.com/AvaloniaUI/Avalonia/tree/544998eebf83ef4682b3201b40118a5554f9a69d/samples/ControlCatalog) at `544998eebf83ef4682b3201b40118a5554f9a69d`. All builds on this site use identical sample C#, XAML and AXAML sources.
 - Linux x64, .NET SDK `11.0.101`, runtime `11.0.1`, matching `wasm-tools` workload and Emscripten 6.0.2 workload packs.
 - Avalonia packages 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100, including the matching WebAssembly native assets.
 - Release, multithreaded, invariant globalization, 128 MiB initial WebAssembly memory.
@@ -99,11 +99,11 @@ cd samples/ControlCatalog.Browser
 dotnet publish --disable-build-servers -c Release -v:n
 ```
 
-Copy the contents of `bin/Release/net11.0/publish/wwwroot/` to the ZIP root, preserving fingerprinted names and directories. Exclude .gz, .br, .map and .pdb files. The host can apply HTTP compression separately.
+Copy the contents of `bin/Release/net11.0/publish/wwwroot/` to the site folder, preserving fingerprinted names and directories. Exclude .gz, .br, .map and .pdb files. The host can apply HTTP compression separately.
 
 ## Hosting and startup
 
-Before zipping, insert `.withConfig({pthreadPoolInitialSize:16})` before `.create()` in the published main.js. The default pool stalled during Avalonia startup in the interpreter test.
+After publishing, insert `.withConfig({pthreadPoolInitialSize:16})` before `.create()` in the published main.js. The default pool stalled during Avalonia startup in the interpreter test.
 
 Serve over HTTPS or localhost. Apply these headers to the site, including its worker scripts.
 
@@ -112,4 +112,4 @@ Cross-Origin-Opener-Policy: same-origin
 Cross-Origin-Embedder-Policy: require-corp
 ```
 
-Headless Chromium reported cross-origin isolation, SharedArrayBuffer support and 16 workers. The ControlCatalog home screen rendered. Individual controls were not tested.
+Headless Chromium reported cross-origin isolation, SharedArrayBuffer support and 16 workers. The ControlCatalog home screen rendered. Individual controls were not tested. The [benchmark](../benchmarks/README.md) later opened 10 catalog pages in each of 5 visits on Windows, with WebGL2 on the GPU, without errors.

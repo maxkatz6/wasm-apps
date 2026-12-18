@@ -1,6 +1,6 @@
 # Avalonia micro-benchmarks
 
-Compares Avalonia UI work on seven .NET WebAssembly runtimes and two Avalonia versions. See the [results page](../benchmarks/index.html).
+Compares Avalonia UI work on seven .NET WebAssembly runtimes and two Avalonia versions. NetWasm runs in two configurations. See the [results page](../benchmarks/index.html).
 
 The 12 scenarios come from the `avalonia-bench` app in the macro-benchmarks project, which tracks daily .NET builds. Its code is under the [MIT license](LICENSE). This port runs once and keeps only the app, the scenarios and a small runner.
 
@@ -76,4 +76,4 @@ $env:CHROME = 'C:\path\to\chrome.exe'
 ./run.ps1 -Rounds 3
 ```
 
-Each round opens every build in a new browser and takes 5 samples of 1 second per scenario (2 seconds for frame scenarios) after one warm-up sample. `virtualized-scroll`, `control-templates` and `styles-attach` allocate a lot, so garbage collection changes their speed from second to second. They use 10 warm-up samples and 20 measured samples. The results page shows the mean of the samples, then the median of the rounds. `SCENARIOS`, `SAMPLES` and `SAMPLE_MS` change this. You can also open a build and call `await avaloniaBench.run('hit-test')` in the console.
+Each round opens every build in a new browser and takes 5 samples of 1 second per scenario (2 seconds for frame scenarios) after one warm-up sample. `virtualized-scroll`, `control-templates` and `styles-attach` allocate a lot, so garbage collection changes their speed from second to second. They use 10 warm-up samples and 20 measured samples. The results page shows the mean of the samples, then the median of the rounds. `SCENARIOS`, `SAMPLES` and `SAMPLE_MS` change this. The `netwasm-fast` rounds ran in a later session on the same day. The results page describes the effect. You can also open a build and call `await avaloniaBench.run('hit-test')` in the console.

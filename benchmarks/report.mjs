@@ -50,7 +50,7 @@ const catalogColumns = [
   ['Download', 'download', v => `${v.toFixed(1)} MB`],
   ['JS heap', 'heap', v => `${v.toFixed(1)} MB`],
   ['WASM memory', 'wasm', v => `${v.toFixed(0)} MiB`],
-  ['Tour CPU', 'tour', v => `${v.toFixed(1)} s`],
+  ['Navigation CPU', 'tour', v => `${v.toFixed(1)} s`],
   ['Idle CPU', 'idle', v => `${v.toFixed(0)}%`],
 ];
 const catalogTable = (columns, nameOf) => {
