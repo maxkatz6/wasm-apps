@@ -8,7 +8,7 @@ $server = Start-Process node -ArgumentList "`"$PSScriptRoot/server.mjs`"", "`"$P
 try {
   while (-not (Get-Content $ready)) { Start-Sleep 1 }
   (Get-Process -Id $PID).ProcessorAffinity = [IntPtr]$Affinity
-  node "$PSScriptRoot/bench.mjs" "http://127.0.0.1:$Port" $Rounds $Out @Builds
+  node "$PSScriptRoot/bench.mjs" "http://127.0.0.1:$Port" $Rounds $Out @($Builds -split ",")
 } finally {
   Stop-Process -Id $server.Id
   Remove-Item $ready -ErrorAction SilentlyContinue

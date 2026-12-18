@@ -10,7 +10,7 @@ const nuget = process.env.NUGET_PACKAGES;
 fs.rmSync(out, { recursive: true, force: true });
 
 const copy = (from, to = '', filter) => fs.cpSync(from, path.join(out, to), { recursive: true, filter });
-const project = { nativeaot: 'nativeaot', 'nativeaot-llvm': 'nativeaot-llvm', netwasm: 'netwasm' }[variant] ?? 'webassembly';
+const project = { nativeaot: 'nativeaot', 'nativeaot-llvm': 'nativeaot-llvm', netwasm: 'netwasm', 'netwasm-fast': 'netwasm' }[variant] ?? 'webassembly';
 const release = path.join(project, 'bin', name, 'Release');
 const notMap = file => !file.endsWith('.map');
 

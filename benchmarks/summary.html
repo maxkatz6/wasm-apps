@@ -1,10 +1,11 @@
-<p>Two suites, measured on one desktop PC on December 17, 2026. The first opens the published ControlCatalog builds. The second runs small Avalonia workloads on seven .NET runtimes and two Avalonia versions.</p>
+<p>Two suites, measured on one desktop PC on December 17, 2026. The first opens the published ControlCatalog builds. The second runs small Avalonia workloads on seven .NET runtimes and two Avalonia versions. NetWasm appears twice: with its default settings and with the fastest settings found.</p>
 <ul>
-<li><strong>The two NativeAOT compilers are the fastest.</strong> On Avalonia 12.2.2 both are about 1.7 times as fast as Mono AOT on average. They also show the first cached frame in about half the time.</li>
-<li><strong>NetWasm is 1.2 times as fast as Mono AOT</strong> on average, but its results vary by scenario. ControlCatalog starts slower with it from cache than with Mono AOT, and some of its features do not work.</li>
+<li><strong>The two NativeAOT compilers and NetWasm with NetWasmGC are the fastest.</strong> On Avalonia 12.2.2 all three are about 1.7 times as fast as Mono AOT on average. The two NativeAOT builds also show the first cached ControlCatalog frame in about half the time.</li>
+<li><strong>NetWasm depends on its garbage collector.</strong> With the default collector, which is built for small size, it is 1.2 times as fast as Mono AOT. With NetWasmGC and <code>O3</code> it is 1.7 times as fast, the same as NativeAOT on average. It is 2.5 to 3 times as fast as Mono AOT on scrolling, templates, property set and style class toggle, but slower than NativeAOT at text layout, style matching on attach, hit tests and dispatcher posts. The collector alone gives most of the gain.</li>
+<li><strong>NetWasmGC does not change ControlCatalog startup.</strong> In a side-by-side run of 5 rounds, the NetWasmGC build matched the default NetWasm build: first frame 3.54 s against 3.56 s, cached 1.27 s against 1.26 s, with the same download, memory and CPU. It is not in the table, because it ran in a later session. ControlCatalog does not run at <code>O2</code> or <code>O3</code>, so this build uses <code>Oz</code>. Some features do not work in either NetWasm build.</li>
 <li><strong>CoreCLR ReadyToRun and Mono AOT are equal on average.</strong> ReadyToRun is faster at layout, animation and hit tests. Mono AOT is faster at scrolling, templates and dispatcher work.</li>
 <li><strong>Interpreters are much slower.</strong> The Mono interpreter runs at 0.29 times the speed of Mono AOT. The CoreCLR interpreter runs at 0.06 times.</li>
-<li><strong>Avalonia 12.2.2 is much faster than 12.0.5 in a few areas.</strong> Hit tests are 24 to 79 times faster. Transform animations gain 19% to 50% on every runtime except the CoreCLR interpreter. Dispatcher posts are 2 to 15 times faster, with the same exception. Layout resize is 5% to 11% slower on four runtimes.</li>
+<li><strong>Avalonia 12.2.2 is much faster than 12.0.5 in a few areas.</strong> Hit tests are 24 to 79 times faster. Transform animations gain 19% to 57% on every runtime except the CoreCLR interpreter. Dispatcher posts are 2 to 15 times faster, with the same exception. Layout resize is 5% to 11% slower on four runtimes.</li>
 </ul>
 <!-- method -->
 <h2 id="method">How this was measured</h2>
@@ -20,7 +21,9 @@
 <h2 id="limits">Known limits</h2>
 <ul>
 <li><strong>NativeAOT-LLVM can crash.</strong> ControlCatalog stopped in 1 of 15 tours. That tour is not included in the memory and CPU results. The micro-benchmarks also crashed a few times during testing, but not in the measured rounds. See the <a href="../nativeaot-llvm/BUILD.md">build notes</a>.</li>
-<li><strong>Settings differ between the suites.</strong> The ControlCatalog build with .NET 12 NativeAOT optimizes for size and uses Skia without SIMD. The ControlCatalog build with NetWasm also optimizes for size. The micro-benchmark builds use the compiler's default, SIMD Skia, and <code>O2</code> for NetWasm.</li>
+<li><strong>Settings differ between the suites.</strong> The ControlCatalog build with .NET 12 NativeAOT optimizes for size and uses Skia without SIMD. Both ControlCatalog builds with NetWasm also optimize for size, because faster levels stop the app at startup. The micro-benchmark builds use the compiler's default, SIMD Skia, <code>O2</code> for the default NetWasm build and <code>O3</code> for the NetWasmGC build.</li>
+<li><strong>Style matching on attach does not settle with NetWasmGC.</strong> Its speed rises during the 20 seconds of measuring, and on Avalonia 12.0.5 it jumps between two levels. Its value in the runtime table is the average of that range.</li>
+<li><strong>The NetWasmGC micro-benchmarks ran in a later session.</strong> In that session the default NetWasm build matched its earlier result and Mono AOT measured 2% lower, so the NetWasmGC column may be about 2% low.</li>
 <li><strong>NetWasm results depend on what ran before.</strong> Property inheritance reached about 6,000 changes/s in the normal order, but often 3,700 when it ran directly after control templates.</li>
 <li><strong>Dispatcher posts on 12.0.5 measure browser timers.</strong> That version schedules work with <code>setTimeout</code>, which browsers delay. Version 12.2.2 uses <code>scheduler.postTask</code>.</li>
 </ul>

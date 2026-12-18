@@ -1,0 +1,2324 @@
+{
+  "version": 2,
+  "target": "wasm32",
+  "statusAbi": {
+    "successStatus": 0,
+    "hostFailureStatus": 1,
+    "scalarResultOffset": 0
+  },
+  "targetLayout": {
+    "managedReferenceSize": 4,
+    "stringLengthOffset": 4,
+    "stringDataOffset": 8,
+    "arrayLengthOffset": 4,
+    "arrayDataPointerOffset": 8,
+    "spanReferenceOffset": 0,
+    "spanLengthOffset": 4
+  },
+  "imports": [
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.addClass",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.createAvaloniaHost",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getDarkMode",
+      "parameters": [
+        "object"
+      ],
+      "result": "i32[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getFirstElementByClassName",
+      "parameters": [
+        "string",
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getFirstElementById",
+      "parameters": [
+        "string",
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getGlobalThis",
+      "parameters": [],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getNavigatorLanguage",
+      "parameters": [
+        "object"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.getSafeAreaPadding",
+      "parameters": [
+        "object"
+      ],
+      "result": "f64[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.initGlobalDomEvents",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.isFullscreen",
+      "parameters": [
+        "object"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "AvaloniaDOM.setFullscreen",
+      "parameters": [
+        "object",
+        "bool"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.06000205",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.06000205",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.06000205",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "Caniuse.hasNativeFilePicker",
+      "parameters": [],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "Caniuse.isApplePlatform",
+      "parameters": [],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "Caniuse.isMobile",
+      "parameters": [],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "Caniuse.isTv",
+      "parameters": [],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "CanvasSurface.create",
+      "parameters": [
+        "object",
+        "i32[]",
+        "i32",
+        "i32"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "CanvasSurface.destroy",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "GeneralHelpers.callMethod",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.0600022a",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.0600022a",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.0600022a",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "GeneralHelpers.itemAt",
+      "parameters": [
+        "object",
+        "i32"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.addBytesToWriteableClipboardItem",
+      "parameters": [
+        "object",
+        "string",
+        "u8-view"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.addStringToWriteableClipboardItem",
+      "parameters": [
+        "object",
+        "string",
+        "string"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.clearInput",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.createWriteableClipboardItem",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.createWriteableClipboardSource",
+      "parameters": [],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.focusElement",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.focusHost",
+      "parameters": [
+        "object",
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.getReadableDataItemFormats",
+      "parameters": [
+        "object"
+      ],
+      "result": "string[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.hide",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.initializeBackgroundHandlers",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.isClipboardFormatSupported",
+      "parameters": [
+        "string"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.readClipboard",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.0600024c",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.0600024c",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.0600024c",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.releasePointerCapture",
+      "parameters": [
+        "object",
+        "i52"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.setBounds",
+      "parameters": [
+        "object",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.setCursor",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.setPointerCapture",
+      "parameters": [
+        "object",
+        "i52"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.setSurroundingText",
+      "parameters": [
+        "object",
+        "string",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.show",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.subscribeInputEvents",
+      "parameters": [
+        "object",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.tryGetReadableDataItemValue",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.tryGetReadableDataItemValueAsync",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.0600024f",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.0600024f",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.0600024f",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputHelper.writeClipboard",
+      "parameters": [
+        "object",
+        "object"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.0600024d",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.0600024d",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.0600024d",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "InputQueue.attach",
+      "parameters": [
+        "i32",
+        "bool"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "MultiThreadedDispatcherHelper.setWakeupEvent",
+      "parameters": [
+        "i32"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.attachTo",
+      "parameters": [
+        "object",
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.createAttachment",
+      "parameters": [],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.createDefaultChild",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.hideWithSize",
+      "parameters": [
+        "object",
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.initializeWithChildHandle",
+      "parameters": [
+        "object",
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.releaseChild",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NativeControlHost.showInBounds",
+      "parameters": [
+        "object",
+        "f64",
+        "f64",
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "NavigationHelper.openUri",
+      "parameters": [
+        "string",
+        "string"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.checkPermissions",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getAllScreens",
+      "parameters": [
+        "object"
+      ],
+      "result": "object[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getBounds",
+      "parameters": [
+        "object"
+      ],
+      "result": "f64[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getCurrentOrientation",
+      "parameters": [
+        "object"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getDisplayName",
+      "parameters": [
+        "object"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getScaling",
+      "parameters": [
+        "object"
+      ],
+      "result": "f64",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.getWorkingArea",
+      "parameters": [
+        "object"
+      ],
+      "result": "f64[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.isCurrent",
+      "parameters": [
+        "object"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.isPrimary",
+      "parameters": [
+        "object"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.requestDetailedScreens",
+      "parameters": [
+        "object"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.06000292",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.06000292",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.06000292",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "ScreenHelper.subscribeOnChanged",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "SingleThreadedDispatcherHelper.clearTimer",
+      "parameters": [],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "SingleThreadedDispatcherHelper.requestBackgroundProcessing",
+      "parameters": [],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "SingleThreadedDispatcherHelper.setTimer",
+      "parameters": [
+        "i32"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "SingleThreadedDispatcherHelper.signal",
+      "parameters": [],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "SoftwareRenderTarget.staticPutPixelData",
+      "parameters": [
+        "object",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "StreamHelper.byteLength",
+      "parameters": [
+        "object"
+      ],
+      "result": "i52",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "StreamHelper.close",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002d4",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002d4",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002d4",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "StreamHelper.readInto",
+      "parameters": [
+        "object",
+        "i52",
+        "memory-view"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002d6",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002d6",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002d6",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "StreamHelper.seek",
+      "parameters": [
+        "object",
+        "i52"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "StreamHelper.write",
+      "parameters": [
+        "object",
+        "memory-view",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002d3",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002d3",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002d3",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "TimerHelper.runAnimationFrames",
+      "parameters": [],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "WebGlRenderTarget.getCurrentContext",
+      "parameters": [],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "WebGlRenderTarget.makeContextCurrent",
+      "parameters": [
+        "i32"
+      ],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "WebRenderTarget.setSize",
+      "parameters": [
+        "object",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "WebRenderTargetRegistry.getRenderTarget",
+      "parameters": [
+        "i32"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "WebRenderTargetRegistry.initializeWorker",
+      "parameters": [],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "getModuleUrl",
+      "parameters": [],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "avalonia",
+      "name": "resolveModuleUrl",
+      "parameters": [
+        "string"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "embed.js",
+      "name": "addAppButton",
+      "parameters": [
+        "object"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "ControlCatalog.Browser"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_offer_export",
+      "parameters": [
+        "i32"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_pending_managed",
+      "parameters": [],
+      "result": "i64",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_pending_message",
+      "parameters": [],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_same",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "result": "bool",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_stack",
+      "parameters": [
+        "i32"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "error_take",
+      "parameters": [],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "globalThis.document.createElement",
+      "parameters": [
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "ControlCatalog.Browser"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "host_module",
+      "parameters": [
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_boolean",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "bool",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_bytes",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "bytes",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_double",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "f64",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_int32",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_object",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_get_string",
+      "parameters": [
+        "object",
+        "string"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "object_set_string",
+      "parameters": [
+        "object",
+        "string",
+        "string"
+      ],
+      "result": "void",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_collected",
+      "parameters": [],
+      "result": "i64",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_copy",
+      "parameters": [
+        "i32"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_element",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_boolean",
+      "parameters": [
+        "bool"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_bytes",
+      "parameters": [
+        "bytes"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_date",
+      "parameters": [
+        "f64"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_doubles",
+      "parameters": [
+        "f64[]"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_int32s",
+      "parameters": [
+        "i32[]"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_managed",
+      "parameters": [
+        "i64"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_managed_error",
+      "parameters": [
+        "string",
+        "i64"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_memory_view",
+      "parameters": [
+        "i64",
+        "u32",
+        "i32",
+        "i32"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_number",
+      "parameters": [
+        "f64"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_object",
+      "parameters": [
+        "object"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_from_string",
+      "parameters": [
+        "string"
+      ],
+      "result": "i32",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_length",
+      "parameters": [
+        "i32"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_new_array",
+      "parameters": [
+        "i32"
+      ],
+      "result": "i32",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_object",
+      "parameters": [
+        "i32"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_release",
+      "parameters": [
+        "i32"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_set_element",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "call": "direct",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "netwasm.host.v1",
+      "name": "value_string",
+      "parameters": [
+        "i32"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "NetWasm.CoreLib"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.createFromHandle",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.createWellKnownDirectory",
+      "parameters": [
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.getItemsIterator",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.getProperties",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002ad",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002ad",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002ad",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.openRead",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002af",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002af",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002af",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.openWrite",
+      "parameters": [
+        "object"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002ae",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002ae",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002ae",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItem.saveBookmark",
+      "parameters": [
+        "object"
+      ],
+      "result": "string",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002ab",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002ab",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002ab",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageItems.itemsArray",
+      "parameters": [
+        "object"
+      ],
+      "result": "object[]",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageProvider.createAcceptType",
+      "parameters": [
+        "string",
+        "string[]",
+        "string[]"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": null,
+      "resolveExport": null,
+      "rejectExport": null,
+      "cancelExport": null,
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageProvider.openBookmark",
+      "parameters": [
+        "string"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002aa",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002aa",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002aa",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageProvider.openFileDialog",
+      "parameters": [
+        "object",
+        "bool",
+        "any[]",
+        "bool",
+        "bool"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002a7",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002a7",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002a7",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageProvider.saveFileDialog",
+      "parameters": [
+        "object",
+        "string",
+        "any[]",
+        "bool",
+        "bool"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002a8",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002a8",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002a8",
+      "declaringAssembly": "Avalonia.Browser"
+    },
+    {
+      "module": "storage",
+      "name": "StorageProvider.selectFolderDialog",
+      "parameters": [
+        "object",
+        "bool"
+      ],
+      "result": "object",
+      "call": "status",
+      "asyncReturn": "task",
+      "resolveExport": "netwasm.async.import.resolve.Avalonia.Browser.060002a6",
+      "rejectExport": "netwasm.async.import.reject.Avalonia.Browser.060002a6",
+      "cancelExport": "netwasm.async.import.cancel.Avalonia.Browser.060002a6",
+      "declaringAssembly": "Avalonia.Browser"
+    }
+  ],
+  "exports": [
+    {
+      "name": "DarkModeChanged",
+      "parameters": [
+        "bool",
+        "bool"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "isDarkMode",
+        "isHighContrast"
+      ],
+      "nonNullableParameters": [
+        true,
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600020b",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600020b",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "DocumentVisibilityChanged",
+      "parameters": [
+        "string"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "visibilityState"
+      ],
+      "nonNullableParameters": [
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600020c",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600020c",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "FlushInputSync",
+      "parameters": [],
+      "result": "bool",
+      "parameterNames": [],
+      "nonNullableParameters": [],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "JsExportOnAnimationFrame",
+      "parameters": [
+        "f64"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "d"
+      ],
+      "nonNullableParameters": [
+        false
+      ],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "LanguageChanged",
+      "parameters": [
+        "string"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "language"
+      ],
+      "nonNullableParameters": [
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600020d",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600020d",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnBeforeInput",
+      "parameters": [
+        "i32",
+        "string",
+        "i32",
+        "i32"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "inputType",
+        "start",
+        "end"
+      ],
+      "nonNullableParameters": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.06000238",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.06000238",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnCompositionEnd",
+      "parameters": [
+        "i32",
+        "f64",
+        "string"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "timeStamp",
+        "data"
+      ],
+      "nonNullableParameters": [
+        true,
+        true,
+        false
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600023b",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600023b",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnCompositionStart",
+      "parameters": [
+        "i32"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId"
+      ],
+      "nonNullableParameters": [
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.06000239",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.06000239",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnCompositionUpdate",
+      "parameters": [
+        "i32",
+        "string"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "data"
+      ],
+      "nonNullableParameters": [
+        true,
+        false
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600023a",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600023a",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnDragDrop",
+      "parameters": [
+        "i32",
+        "string",
+        "f64",
+        "f64",
+        "i32",
+        "i32",
+        "object",
+        "object"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "type",
+        "offsetX",
+        "offsetY",
+        "keyModifiers",
+        "buttons",
+        "dataTransfer",
+        "items"
+      ],
+      "nonNullableParameters": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600023c",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600023c",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnKeyboardGeometryChange",
+      "parameters": [
+        "i32",
+        "f64",
+        "f64",
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "nonNullableParameters": [
+        true,
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600023d",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600023d",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnReadyForBackgroundProcessing",
+      "parameters": [],
+      "result": "void",
+      "parameterNames": [],
+      "nonNullableParameters": [],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "OnSignaled",
+      "parameters": [],
+      "result": "void",
+      "parameterNames": [],
+      "nonNullableParameters": [],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "OnSizeChanged",
+      "parameters": [
+        "i32",
+        "f64",
+        "f64",
+        "f64"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "topLevelId",
+        "width",
+        "height",
+        "dpr"
+      ],
+      "nonNullableParameters": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.060001f9",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.060001f9",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "OnTimer",
+      "parameters": [],
+      "result": "void",
+      "parameterNames": [],
+      "nonNullableParameters": [],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "ScreensChanged",
+      "parameters": [],
+      "result": "void",
+      "parameterNames": [],
+      "nonNullableParameters": [],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.Avalonia.Browser.0600020e",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.Avalonia.Browser.0600020e",
+      "completionResult": "exception-handle-v1"
+    },
+    {
+      "name": "hostMalloc",
+      "parameters": [
+        "i32"
+      ],
+      "result": "i32",
+      "parameterNames": [
+        "size"
+      ],
+      "nonNullableParameters": [
+        false
+      ],
+      "nonNullableResult": false,
+      "asyncReturn": null,
+      "statusExport": null,
+      "resultExport": null,
+      "completeExport": null,
+      "completionResult": null
+    },
+    {
+      "name": "start",
+      "parameters": [
+        "string"
+      ],
+      "result": "void",
+      "parameterNames": [
+        "href"
+      ],
+      "nonNullableParameters": [
+        true
+      ],
+      "nonNullableResult": true,
+      "asyncReturn": "task",
+      "statusExport": "netwasm.async.export.status.ControlCatalog.Browser.06000001",
+      "resultExport": null,
+      "completeExport": "netwasm.async.export.complete.ControlCatalog.Browser.06000001",
+      "completionResult": "exception-handle-v1"
+    }
+  ],
+  "callbacks": [],
+  "witImports": [
+    {
+      "interface": "wasi:cli/environment@0.3.2",
+      "function": "get-environment"
+    },
+    {
+      "interface": "wasi:cli/environment@0.3.2",
+      "function": "get-initial-cwd"
+    },
+    {
+      "interface": "wasi:cli/stderr@0.3.2",
+      "function": "write-via-stream"
+    },
+    {
+      "interface": "wasi:cli/stdout@0.3.2",
+      "function": "write-via-stream"
+    },
+    {
+      "interface": "wasi:clocks/monotonic-clock@0.3.2",
+      "function": "now"
+    },
+    {
+      "interface": "wasi:clocks/system-clock@0.3.2",
+      "function": "now"
+    },
+    {
+      "interface": "wasi:filesystem/preopens@0.3.2",
+      "function": "get-directories"
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "function": "[method]descriptor.read-directory"
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "function": "[method]descriptor.read-via-stream"
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "function": "[method]descriptor.write-via-stream"
+    },
+    {
+      "interface": "wasi:filesystem/types@0.3.2",
+      "function": "[resource-drop]descriptor"
+    },
+    {
+      "interface": "wasi:random/random@0.3.2",
+      "function": "get-random-bytes"
+    }
+  ],
+  "importModules": [
+    "avalonia",
+    "embed.js",
+    "storage",
+    "webgl"
+  ],
+  "moduleImports": [
+    {
+      "module": "avalonia",
+      "url": null,
+      "caller": "Avalonia.Browser.Interop.AvaloniaModule\u002B\u003C\u003Ec::\u003C.cctor\u003Eb__23_0 (IL_0038)"
+    },
+    {
+      "module": "storage",
+      "url": null,
+      "caller": "Avalonia.Browser.Interop.AvaloniaModule\u002B\u003C\u003Ec::\u003C.cctor\u003Eb__23_1 (IL_001c)"
+    },
+    {
+      "module": "avalonia",
+      "url": null,
+      "caller": "Avalonia.Browser.Interop.AvaloniaModule::ImportMainToWorkerContext (IL_0014)"
+    },
+    {
+      "module": "embed.js",
+      "url": "../embed.js",
+      "caller": "ControlCatalog.Browser.EmbedSampleWeb\u002B\u003C\u003CCreateControl\u003Eg__AddButton|0_0\u003Ed::MoveNext (IL_0010)"
+    }
+  ]
+}

@@ -2,9 +2,17 @@
   <PropertyGroup>
     <TargetFramework>net10.0-netwasm</TargetFramework>
     <OutputType>JsModule</OutputType>
-    <!-- The default is Oz, which optimizes for size. O3 fails to compile (NW1011). -->
+    <!-- The default is Oz, which optimizes for size. -->
     <NetWasmOptimization Condition="'$(NetWasmOptimization)' == ''">O2</NetWasmOptimization>
     <NetWasmInitialHeapSizeBytes>134217728</NetWasmInitialHeapSizeBytes>
+  </PropertyGroup>
+  <!-- The fastest settings found: the default Compact collector is built for size. -->
+  <PropertyGroup Condition="'$(Variant)' == 'netwasm-fast'">
+    <NetWasmOptimization>O3</NetWasmOptimization>
+    <NetWasmGarbageCollector>NetWasm</NetWasmGarbageCollector>
+    <NetWasmOptimizerLowMemoryUnused>true</NetWasmOptimizerLowMemoryUnused>
+    <!-- Fails with NW1011 on Avalonia's StyledPropertyMetadata at O3. -->
+    <NetWasmManagedConstantArgumentPropagation>Disabled</NetWasmManagedConstantArgumentPropagation>
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="../avalonia-browser/Avalonia.Browser.csproj" />

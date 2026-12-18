@@ -38,9 +38,9 @@ Higher is better for all of them. The frame rate is not limited by the display.
 | `mono-aot`, `mono-interpreter` | [webassembly](webassembly/) | .NET SDK 11.0.101 with `wasm-tools` |
 | `nativeaot` | [nativeaot](nativeaot/) | .NET SDK 12.0.100-alpha.1.26616.117 with a patched package cache |
 | `nativeaot-llvm` | [nativeaot-llvm](nativeaot-llvm/) | .NET SDK 10.0.405, ILCompiler.LLVM 10.0.0-rc.1.26357.1, Emscripten 3.1.56 |
-| `netwasm` | [netwasm](netwasm/) | .NET SDK 11.0.101, NetWasm.Sdk 0.17.1 |
+| `netwasm`, `netwasm-fast` | [netwasm](netwasm/) | .NET SDK 11.0.101, NetWasm.Sdk 0.17.1 |
 
-All builds are Release and single-threaded, with invariant globalization and 128 MiB of initial memory. They use SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100 for both Avalonia versions, with the single-threaded SIMD archives where the toolchain selects one. Each runtime uses its default optimization level, except NetWasm. NetWasm uses `O2`, because its default `Oz` optimizes for size and `O3` fails to compile.
+All builds are Release and single-threaded, with invariant globalization and 128 MiB of initial memory. They use SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100 for both Avalonia versions, with the single-threaded SIMD archives where the toolchain selects one. Each runtime uses its default optimization level, except NetWasm. `netwasm` uses `O2`, because its default `Oz` optimizes for size. `netwasm-fast` uses the fastest settings found: `O3`, the NetWasmGC collector and `NetWasmOptimizerLowMemoryUnused`, with constant argument propagation turned off because it fails with NW1011 on Avalonia at `O3`. NetWasm's default collector, Compact, is built for small size.
 
 ## Build
 
@@ -54,6 +54,7 @@ dotnet publish webassembly/AvaloniaBench.csproj -c Release -p:Variant=mono-aot -
 bash avalonia-browser/prepare.sh <avalonia clone> 12.2.2
 dotnet publish nativeaot-llvm/AvaloniaBench.csproj -c Release -p:Variant=nativeaot-llvm -p:AvaloniaVersion=12.2.2
 dotnet publish netwasm/AvaloniaBench.csproj -c Release -p:Variant=netwasm -p:AvaloniaVersion=12.2.2
+dotnet publish netwasm/AvaloniaBench.csproj -c Release -p:Variant=netwasm-fast -p:AvaloniaVersion=12.2.2
 
 # .NET 12 NativeAOT: restore, patch the package cache, publish.
 dotnet restore nativeaot/AvaloniaBench.csproj -p:Variant=nativeaot

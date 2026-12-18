@@ -50,6 +50,10 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 <td data-label=".NET"><a href="https://github.com/zion-sati/NetWasm/releases/tag/v0.17.1" title="NetWasm.Sdk 0.17.1, built with .NET SDK 11.0.101">NetWasm 0.17.1</a></td>
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
 <td data-label="Build notes"><a href="./netwasm/BUILD.md">BUILD.md</a></td></tr>
+<tr id="netwasm-fast"><th scope="row">NetWasm <span>NetWasmGC</span></th><td data-label="WebGL2"><a href="./netwasm-fast/?RenderingMode=WebGL2">Open</a></td>
+<td data-label=".NET"><a href="https://github.com/zion-sati/NetWasm/releases/tag/v0.17.1" title="NetWasm.Sdk 0.17.1, built with .NET SDK 11.0.101">NetWasm 0.17.1</a></td>
+<td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
+<td data-label="Build notes"><a href="./netwasm-fast/BUILD.md">BUILD.md</a></td></tr>
 <tr id="mono-aot"><th scope="row">Mono <span>AOT</span></th><td data-label="WebGL2"><a href="./mono-aot/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/d203efbcc95e6e682202de9bfe890a1bfd20a3f9" title="d203efbcc95e6e682202de9bfe890a1bfd20a3f9">11.0.1</a></td>
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
@@ -80,5 +84,6 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 <p><strong>NativeAOT</strong> &nbsp; Uses a patched browser host and a compiler workaround for two file I/O methods.</p>
 <p><strong>NativeAOT-LLVM</strong> &nbsp; An experimental compiler from dotnet/runtimelab, based on .NET 10. Avalonia.Browser is compiled from unmodified sources with the compiler's JS interop generator.</p>
 <p><strong>NetWasm</strong> &nbsp; A separate .NET to WebAssembly compiler, with a patched Avalonia.Browser. Its ComboBox page crashes and some input handlers fail. The build notes list the open issues.</p>
+<p><strong>NetWasm NetWasmGC</strong> &nbsp; The same build with NetWasm's performance-oriented garbage collector instead of the default, which is built for small size.</p>
 <p><strong>Mono MT + AOT</strong> &nbsp; Requires cross-origin isolation for browser threads and starts with a pool of 16 workers.</p>
 </footer></main></html>

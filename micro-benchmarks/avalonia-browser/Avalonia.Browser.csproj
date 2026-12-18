@@ -10,7 +10,7 @@
     <NoWarn>$(NoWarn);CA1416;CS1591</NoWarn>
     <EnableDefaultItems>false</EnableDefaultItems>
     <SourceDir>src/$(AvaloniaVersion)/</SourceDir>
-    <SourceDir Condition="'$(Variant)' == 'netwasm'">src/$(AvaloniaVersion)-netwasm/</SourceDir>
+    <SourceDir Condition="$(Variant.StartsWith('netwasm'))">src/$(AvaloniaVersion)-netwasm/</SourceDir>
     <SignAssembly>true</SignAssembly>
     <PublicSign>true</PublicSign>
     <AssemblyOriginatorKeyFile>$(SourceDir)build/avalonia.snk</AssemblyOriginatorKeyFile>

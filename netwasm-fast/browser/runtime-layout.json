@@ -1,0 +1,3573 @@
+{
+  "schemaVersion": 4,
+  "target": "wasm32",
+  "applicationStaticDataEnd": 33970728,
+  "managedExecutableEntryPoint": null,
+  "runtimeFeatures": [
+    "array-set-value",
+    "ephemeron-handles",
+    "finalization",
+    "local-time",
+    "object-clone",
+    "random-seed",
+    "uninitialized-arrays",
+    "weak-handles"
+  ],
+  "nativeImports": [
+    {
+      "libraryName": "avaloniagl",
+      "entryPoint": "eglGetProcAddress",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_font_set_var_coords_normalized",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_blob_create",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_blob_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_add_utf16",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_create",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_get_content_type",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_get_direction",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_get_glyph_infos",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_get_glyph_positions",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_get_length",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_guess_segment_properties",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_reset",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_set_direction",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_buffer_set_language",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_feature_to_string",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_language_get_default",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_language_to_string",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_face_create_for_tables",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_face_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_face_get_empty",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_face_set_upem",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_font_create",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_font_create_sub_font",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_font_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_font_get_scale",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_ot_font_set_funcs",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_unicode_funcs_get_default",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_unicode_funcs_get_empty",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_language_from_string",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libHarfBuzzSharp",
+      "entryPoint": "hb_shape_full",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "acosf",
+      "parameters": [
+        "f32"
+      ],
+      "returnType": "f32"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "atan",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "atan2",
+      "parameters": [
+        "f64",
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "cos",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "exp",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "log",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "log10",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "sin",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "sinf",
+      "parameters": [
+        "f32"
+      ],
+      "returnType": "f32"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "tan",
+      "parameters": [
+        "f64"
+      ],
+      "returnType": "f64"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "tanf",
+      "parameters": [
+        "f32"
+      ],
+      "returnType": "f32"
+    },
+    {
+      "libraryName": "libc",
+      "entryPoint": "sincosf",
+      "parameters": [
+        "f32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_backendrendertarget_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_backendrendertarget_new_gl",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_backendtexture_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_abandon_context",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_make_gl_with_options",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_release_resources_and_abandon_context",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_reset_context",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_set_resource_cache_limit",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_glinterface_assemble_gl_interface",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_glinterface_assemble_gles_interface",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_glinterface_create_native_interface",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_recording_context_get_direct_context",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_recording_context_get_max_surface_sample_count_for_color_type",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_recording_context_max_render_target_size",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_destructor",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_get_info",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_get_pixels",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_get_row_bytes",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_make_shader",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_set_immutable",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_clear",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_clip_region",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_circle",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_drrect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_image_rect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_line",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "f32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_oval",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_paint",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_path",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_rect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_region",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_rrect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_draw_text_blob",
+      "parameters": [
+        "i32",
+        "i32",
+        "f32",
+        "f32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_get_matrix",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_reset_matrix",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_restore",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_restore_to_count",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_save",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_save_layer",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_save_layer_rec",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_scale",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_set_matrix",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_translate",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_get_recording_context",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_get_info",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_get_pixels",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_min_buffered_bytes_needed",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_new_from_data",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_codec_new_from_stream",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_colorfilter_new_table_argb",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_colorspace_unref",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_data_get_data",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_data_get_size",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_data_new_from_stream",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_data_unref",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_get_widths_bounds",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_new_with_values",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_edging",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_hinting",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_colortype_get_default_8888",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_refcnt_safe_unref",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_version_get_increment",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_version_get_milestone",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_imagefilter_new_blur",
+      "parameters": [
+        "f32",
+        "f32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_imagefilter_new_drop_shadow",
+      "parameters": [
+        "f32",
+        "f32",
+        "f32",
+        "f32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_imagefilter_new_offset",
+      "parameters": [
+        "f32",
+        "f32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_get_height",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_get_width",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_make_raster_image",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_make_shader",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_new_from_adopted_texture",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_new_from_bitmap",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_matrix_concat",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_matrix_post_concat",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_matrix_pre_concat",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_get_path_effect",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_blendmode",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_color",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_color4f",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_imagefilter",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_path_effect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_shader",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_stroke_cap",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_stroke_join",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_stroke_miter",
+      "parameters": [
+        "i32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_stroke_width",
+      "parameters": [
+        "i32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_set_style",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_add_oval",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_add_path",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_add_rect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_arc_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "i32",
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_close",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_conic_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_cubic_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "f32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_detach_path",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_line_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_move_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_new_from_path",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_quad_to",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathbuilder_set_filltype",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_effect_create_dash",
+      "parameters": [
+        "i32",
+        "i32",
+        "f32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_clone",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_create_iter",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_get_bounds",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_iter_conic_weight",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "f32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_iter_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_iter_next",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_set_filltype",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_transform",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathmeasure_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathmeasure_get_length",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "f32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_get_cull_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_make_shader",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_recorder_begin_recording",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_recorder_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_recorder_end_recording",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_picture_recorder_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_color_get_bit_shift",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pixmap_destructor",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pixmap_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_get_bounds",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_iterator_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_iterator_new",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_iterator_next",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_iterator_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_get_radii",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_get_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_inset",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_outset",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_set_empty",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_set_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_rrect_set_rect_radii",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_blend",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_color",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_linear_gradient",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_radial_gradient",
+      "parameters": [
+        "i32",
+        "f32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_sweep_gradient",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "f32",
+        "f32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_new_two_point_conical_gradient",
+      "parameters": [
+        "i32",
+        "f32",
+        "i32",
+        "f32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_shader_with_color_filter",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_dynamicmemorywstream_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_dynamicmemorywstream_detach_as_data",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_dynamicmemorywstream_detach_as_stream",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_dynamicmemorywstream_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_memorystream_new_with_skdata",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_asset_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_get_length",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_get_position",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_read",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_wstream_flush",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_string_destructor",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_string_get_c_str",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_string_get_size",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_string_new_empty",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_draw",
+      "parameters": [
+        "i32",
+        "i32",
+        "f32",
+        "f32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_get_canvas",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_backend_render_target",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_backend_texture",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_image_snapshot",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_raster",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_raster_direct",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surfaceprops_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surfaceprops_new",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_builder_alloc_run_pos",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_builder_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_builder_make",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_builder_new",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_get_intercepts",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_textblob_unref",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_count_families",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_create_default",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_create_from_stream",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_get_family_name",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_legacy_create_typeface",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_match_family_style",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontstyle_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontstyle_get_slant",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontstyle_new",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_count_tables",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_create_empty",
+      "parameters": [],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_family_name",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_font_weight",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_font_width",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_fontstyle",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_table_data",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_table_size",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_table_tags",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_get_units_per_em",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_typeface_open_stream",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_compatpaint_delete",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_compatpaint_new_with_font",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_compatpaint_reset",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_manageddrawable_set_procs",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_managedstream_destroy",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_managedstream_new",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_managedstream_set_procs",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_managedwstream_set_procs",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_managedtracememorydump_set_procs",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_backendtexture_new_gl",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "gr_direct_context_flush_and_submit",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_bitmap_try_alloc_pixels",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_clip_path_with_operation",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_clip_rect_with_operation",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_canvas_clip_rrect_with_operation",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_baseline_snap",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_embolden",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_force_auto_hinting",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_linear_metrics",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_font_set_subpixel",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_peek_pixels",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_image_read_pixels",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_paint_get_fill_path",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_contains",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_path_parse_svg_string",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathmeasure_get_segment",
+      "parameters": [
+        "i32",
+        "f32",
+        "f32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathmeasure_new_with_path",
+      "parameters": [
+        "i32",
+        "i32",
+        "f32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathmeasure_next_contour",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathop_op",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pathop_tight_bounds",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_jpegencoder_encode",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_pngencoder_encode",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_contains",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_intersects",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_intersects_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_is_empty",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_iterator_done",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_op_rect",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_set_empty",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_set_path",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_region_set_rect",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_has_length",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_has_position",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_is_at_end",
+      "parameters": [
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_stream_seek",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_wstream_write",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_surface_new_render_target",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_fontmgr_match_family_style_character",
+      "parameters": [
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32",
+        "i32"
+      ],
+      "returnType": "i32"
+    },
+    {
+      "libraryName": "libSkiaSharp",
+      "entryPoint": "sk_compatpaint_set_is_antialias",
+      "parameters": [
+        "i32",
+        "i32"
+      ],
+      "returnType": null
+    }
+  ],
+  "importModules": [
+    "avalonia",
+    "embed.js",
+    "storage",
+    "webgl"
+  ],
+  "nativeCallbackSupport": {
+    "fileName": "ControlCatalog.Browser.callbacks.o",
+    "sha256": "99e3826a57ed77e36441407bf9eada3f71a483ee854bdb09304b18fed09105f0",
+    "callbacks": [
+      {
+        "nativeSymbol": "__netwasm_native_callback_0",
+        "runtimeImportSymbol": "__netwasm_native_callback_0",
+        "applicationExportName": "__netwasm_application_callback_0",
+        "runtimeGetterExportName": "__netwasm_callback_address_0",
+        "parameters": [
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_1",
+        "runtimeImportSymbol": "__netwasm_native_callback_1",
+        "applicationExportName": "__netwasm_application_callback_1",
+        "runtimeGetterExportName": "__netwasm_callback_address_1",
+        "parameters": [
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_2",
+        "runtimeImportSymbol": "__netwasm_native_callback_2",
+        "applicationExportName": "__netwasm_application_callback_2",
+        "runtimeGetterExportName": "__netwasm_callback_address_2",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_3",
+        "runtimeImportSymbol": "__netwasm_native_callback_3",
+        "applicationExportName": "__netwasm_application_callback_3",
+        "runtimeGetterExportName": "__netwasm_callback_address_3",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_4",
+        "runtimeImportSymbol": "__netwasm_native_callback_4",
+        "applicationExportName": "__netwasm_application_callback_4",
+        "runtimeGetterExportName": "__netwasm_callback_address_4",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_5",
+        "runtimeImportSymbol": "__netwasm_native_callback_5",
+        "applicationExportName": "__netwasm_application_callback_5",
+        "runtimeGetterExportName": "__netwasm_callback_address_5",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_6",
+        "runtimeImportSymbol": "__netwasm_native_callback_6",
+        "applicationExportName": "__netwasm_application_callback_6",
+        "runtimeGetterExportName": "__netwasm_callback_address_6",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_7",
+        "runtimeImportSymbol": "__netwasm_native_callback_7",
+        "applicationExportName": "__netwasm_application_callback_7",
+        "runtimeGetterExportName": "__netwasm_callback_address_7",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_8",
+        "runtimeImportSymbol": "__netwasm_native_callback_8",
+        "applicationExportName": "__netwasm_application_callback_8",
+        "runtimeGetterExportName": "__netwasm_callback_address_8",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_9",
+        "runtimeImportSymbol": "__netwasm_native_callback_9",
+        "applicationExportName": "__netwasm_application_callback_9",
+        "runtimeGetterExportName": "__netwasm_callback_address_9",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_10",
+        "runtimeImportSymbol": "__netwasm_native_callback_10",
+        "applicationExportName": "__netwasm_application_callback_10",
+        "runtimeGetterExportName": "__netwasm_callback_address_10",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_11",
+        "runtimeImportSymbol": "__netwasm_native_callback_11",
+        "applicationExportName": "__netwasm_application_callback_11",
+        "runtimeGetterExportName": "__netwasm_callback_address_11",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_12",
+        "runtimeImportSymbol": "__netwasm_native_callback_12",
+        "applicationExportName": "__netwasm_application_callback_12",
+        "runtimeGetterExportName": "__netwasm_callback_address_12",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_13",
+        "runtimeImportSymbol": "__netwasm_native_callback_13",
+        "applicationExportName": "__netwasm_application_callback_13",
+        "runtimeGetterExportName": "__netwasm_callback_address_13",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_14",
+        "runtimeImportSymbol": "__netwasm_native_callback_14",
+        "applicationExportName": "__netwasm_application_callback_14",
+        "runtimeGetterExportName": "__netwasm_callback_address_14",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_15",
+        "runtimeImportSymbol": "__netwasm_native_callback_15",
+        "applicationExportName": "__netwasm_application_callback_15",
+        "runtimeGetterExportName": "__netwasm_callback_address_15",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_16",
+        "runtimeImportSymbol": "__netwasm_native_callback_16",
+        "applicationExportName": "__netwasm_application_callback_16",
+        "runtimeGetterExportName": "__netwasm_callback_address_16",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_17",
+        "runtimeImportSymbol": "__netwasm_native_callback_17",
+        "applicationExportName": "__netwasm_application_callback_17",
+        "runtimeGetterExportName": "__netwasm_callback_address_17",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_18",
+        "runtimeImportSymbol": "__netwasm_native_callback_18",
+        "applicationExportName": "__netwasm_application_callback_18",
+        "runtimeGetterExportName": "__netwasm_callback_address_18",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_19",
+        "runtimeImportSymbol": "__netwasm_native_callback_19",
+        "applicationExportName": "__netwasm_application_callback_19",
+        "runtimeGetterExportName": "__netwasm_callback_address_19",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_20",
+        "runtimeImportSymbol": "__netwasm_native_callback_20",
+        "applicationExportName": "__netwasm_application_callback_20",
+        "runtimeGetterExportName": "__netwasm_callback_address_20",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_21",
+        "runtimeImportSymbol": "__netwasm_native_callback_21",
+        "applicationExportName": "__netwasm_application_callback_21",
+        "runtimeGetterExportName": "__netwasm_callback_address_21",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_22",
+        "runtimeImportSymbol": "__netwasm_native_callback_22",
+        "applicationExportName": "__netwasm_application_callback_22",
+        "runtimeGetterExportName": "__netwasm_callback_address_22",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_23",
+        "runtimeImportSymbol": "__netwasm_native_callback_23",
+        "applicationExportName": "__netwasm_application_callback_23",
+        "runtimeGetterExportName": "__netwasm_callback_address_23",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_24",
+        "runtimeImportSymbol": "__netwasm_native_callback_24",
+        "applicationExportName": "__netwasm_application_callback_24",
+        "runtimeGetterExportName": "__netwasm_callback_address_24",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_25",
+        "runtimeImportSymbol": "__netwasm_native_callback_25",
+        "applicationExportName": "__netwasm_application_callback_25",
+        "runtimeGetterExportName": "__netwasm_callback_address_25",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_26",
+        "runtimeImportSymbol": "__netwasm_native_callback_26",
+        "applicationExportName": "__netwasm_application_callback_26",
+        "runtimeGetterExportName": "__netwasm_callback_address_26",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_27",
+        "runtimeImportSymbol": "__netwasm_native_callback_27",
+        "applicationExportName": "__netwasm_application_callback_27",
+        "runtimeGetterExportName": "__netwasm_callback_address_27",
+        "parameters": [
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_28",
+        "runtimeImportSymbol": "__netwasm_native_callback_28",
+        "applicationExportName": "__netwasm_application_callback_28",
+        "runtimeGetterExportName": "__netwasm_callback_address_28",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_29",
+        "runtimeImportSymbol": "__netwasm_native_callback_29",
+        "applicationExportName": "__netwasm_application_callback_29",
+        "runtimeGetterExportName": "__netwasm_callback_address_29",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_30",
+        "runtimeImportSymbol": "__netwasm_native_callback_30",
+        "applicationExportName": "__netwasm_application_callback_30",
+        "runtimeGetterExportName": "__netwasm_callback_address_30",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_31",
+        "runtimeImportSymbol": "__netwasm_native_callback_31",
+        "applicationExportName": "__netwasm_application_callback_31",
+        "runtimeGetterExportName": "__netwasm_callback_address_31",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_32",
+        "runtimeImportSymbol": "__netwasm_native_callback_32",
+        "applicationExportName": "__netwasm_application_callback_32",
+        "runtimeGetterExportName": "__netwasm_callback_address_32",
+        "parameters": [
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_33",
+        "runtimeImportSymbol": "__netwasm_native_callback_33",
+        "applicationExportName": "__netwasm_application_callback_33",
+        "runtimeGetterExportName": "__netwasm_callback_address_33",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_34",
+        "runtimeImportSymbol": "__netwasm_native_callback_34",
+        "applicationExportName": "__netwasm_application_callback_34",
+        "runtimeGetterExportName": "__netwasm_callback_address_34",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_35",
+        "runtimeImportSymbol": "__netwasm_native_callback_35",
+        "applicationExportName": "__netwasm_application_callback_35",
+        "runtimeGetterExportName": "__netwasm_callback_address_35",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_36",
+        "runtimeImportSymbol": "__netwasm_native_callback_36",
+        "applicationExportName": "__netwasm_application_callback_36",
+        "runtimeGetterExportName": "__netwasm_callback_address_36",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_37",
+        "runtimeImportSymbol": "__netwasm_native_callback_37",
+        "applicationExportName": "__netwasm_application_callback_37",
+        "runtimeGetterExportName": "__netwasm_callback_address_37",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_38",
+        "runtimeImportSymbol": "__netwasm_native_callback_38",
+        "applicationExportName": "__netwasm_application_callback_38",
+        "runtimeGetterExportName": "__netwasm_callback_address_38",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_39",
+        "runtimeImportSymbol": "__netwasm_native_callback_39",
+        "applicationExportName": "__netwasm_application_callback_39",
+        "runtimeGetterExportName": "__netwasm_callback_address_39",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_40",
+        "runtimeImportSymbol": "__netwasm_native_callback_40",
+        "applicationExportName": "__netwasm_application_callback_40",
+        "runtimeGetterExportName": "__netwasm_callback_address_40",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_41",
+        "runtimeImportSymbol": "__netwasm_native_callback_41",
+        "applicationExportName": "__netwasm_application_callback_41",
+        "runtimeGetterExportName": "__netwasm_callback_address_41",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_42",
+        "runtimeImportSymbol": "__netwasm_native_callback_42",
+        "applicationExportName": "__netwasm_application_callback_42",
+        "runtimeGetterExportName": "__netwasm_callback_address_42",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_43",
+        "runtimeImportSymbol": "__netwasm_native_callback_43",
+        "applicationExportName": "__netwasm_application_callback_43",
+        "runtimeGetterExportName": "__netwasm_callback_address_43",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_44",
+        "runtimeImportSymbol": "__netwasm_native_callback_44",
+        "applicationExportName": "__netwasm_application_callback_44",
+        "runtimeGetterExportName": "__netwasm_callback_address_44",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_45",
+        "runtimeImportSymbol": "__netwasm_native_callback_45",
+        "applicationExportName": "__netwasm_application_callback_45",
+        "runtimeGetterExportName": "__netwasm_callback_address_45",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_46",
+        "runtimeImportSymbol": "__netwasm_native_callback_46",
+        "applicationExportName": "__netwasm_application_callback_46",
+        "runtimeGetterExportName": "__netwasm_callback_address_46",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_47",
+        "runtimeImportSymbol": "__netwasm_native_callback_47",
+        "applicationExportName": "__netwasm_application_callback_47",
+        "runtimeGetterExportName": "__netwasm_callback_address_47",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_48",
+        "runtimeImportSymbol": "__netwasm_native_callback_48",
+        "applicationExportName": "__netwasm_application_callback_48",
+        "runtimeGetterExportName": "__netwasm_callback_address_48",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_49",
+        "runtimeImportSymbol": "__netwasm_native_callback_49",
+        "applicationExportName": "__netwasm_application_callback_49",
+        "runtimeGetterExportName": "__netwasm_callback_address_49",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_50",
+        "runtimeImportSymbol": "__netwasm_native_callback_50",
+        "applicationExportName": "__netwasm_application_callback_50",
+        "runtimeGetterExportName": "__netwasm_callback_address_50",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_51",
+        "runtimeImportSymbol": "__netwasm_native_callback_51",
+        "applicationExportName": "__netwasm_application_callback_51",
+        "runtimeGetterExportName": "__netwasm_callback_address_51",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i64"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_52",
+        "runtimeImportSymbol": "__netwasm_native_callback_52",
+        "applicationExportName": "__netwasm_application_callback_52",
+        "runtimeGetterExportName": "__netwasm_callback_address_52",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_53",
+        "runtimeImportSymbol": "__netwasm_native_callback_53",
+        "applicationExportName": "__netwasm_application_callback_53",
+        "runtimeGetterExportName": "__netwasm_callback_address_53",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_54",
+        "runtimeImportSymbol": "__netwasm_native_callback_54",
+        "applicationExportName": "__netwasm_application_callback_54",
+        "runtimeGetterExportName": "__netwasm_callback_address_54",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_55",
+        "runtimeImportSymbol": "__netwasm_native_callback_55",
+        "applicationExportName": "__netwasm_application_callback_55",
+        "runtimeGetterExportName": "__netwasm_callback_address_55",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_56",
+        "runtimeImportSymbol": "__netwasm_native_callback_56",
+        "applicationExportName": "__netwasm_application_callback_56",
+        "runtimeGetterExportName": "__netwasm_callback_address_56",
+        "parameters": [
+          "i32",
+          "i32",
+          "i32",
+          "i32"
+        ],
+        "returnType": "i32"
+      },
+      {
+        "nativeSymbol": "__netwasm_native_callback_57",
+        "runtimeImportSymbol": "__netwasm_native_callback_57",
+        "applicationExportName": "__netwasm_application_callback_57",
+        "runtimeGetterExportName": "__netwasm_callback_address_57",
+        "parameters": [
+          "i32",
+          "i32"
+        ],
+        "returnType": null
+      }
+    ],
+    "temporaryApplicationExports": [
+      "__netwasm_application_callback_0",
+      "__netwasm_application_callback_1",
+      "__netwasm_application_callback_2",
+      "__netwasm_application_callback_3",
+      "__netwasm_application_callback_4",
+      "__netwasm_application_callback_5",
+      "__netwasm_application_callback_6",
+      "__netwasm_application_callback_7",
+      "__netwasm_application_callback_8",
+      "__netwasm_application_callback_9",
+      "__netwasm_application_callback_10",
+      "__netwasm_application_callback_11",
+      "__netwasm_application_callback_12",
+      "__netwasm_application_callback_13",
+      "__netwasm_application_callback_14",
+      "__netwasm_application_callback_15",
+      "__netwasm_application_callback_16",
+      "__netwasm_application_callback_17",
+      "__netwasm_application_callback_18",
+      "__netwasm_application_callback_19",
+      "__netwasm_application_callback_20",
+      "__netwasm_application_callback_21",
+      "__netwasm_application_callback_22",
+      "__netwasm_application_callback_23",
+      "__netwasm_application_callback_24",
+      "__netwasm_application_callback_25",
+      "__netwasm_application_callback_26",
+      "__netwasm_application_callback_27",
+      "__netwasm_application_callback_28",
+      "__netwasm_application_callback_29",
+      "__netwasm_application_callback_30",
+      "__netwasm_application_callback_31",
+      "__netwasm_application_callback_32",
+      "__netwasm_application_callback_33",
+      "__netwasm_application_callback_34",
+      "__netwasm_application_callback_35",
+      "__netwasm_application_callback_36",
+      "__netwasm_application_callback_37",
+      "__netwasm_application_callback_38",
+      "__netwasm_application_callback_39",
+      "__netwasm_application_callback_40",
+      "__netwasm_application_callback_41",
+      "__netwasm_application_callback_42",
+      "__netwasm_application_callback_43",
+      "__netwasm_application_callback_44",
+      "__netwasm_application_callback_45",
+      "__netwasm_application_callback_46",
+      "__netwasm_application_callback_47",
+      "__netwasm_application_callback_48",
+      "__netwasm_application_callback_49",
+      "__netwasm_application_callback_50",
+      "__netwasm_application_callback_51",
+      "__netwasm_application_callback_52",
+      "__netwasm_application_callback_53",
+      "__netwasm_application_callback_54",
+      "__netwasm_application_callback_55",
+      "__netwasm_application_callback_56",
+      "__netwasm_application_callback_57"
+    ],
+    "temporaryRuntimeExports": [
+      "__netwasm_callback_address_0",
+      "__netwasm_callback_address_1",
+      "__netwasm_callback_address_2",
+      "__netwasm_callback_address_3",
+      "__netwasm_callback_address_4",
+      "__netwasm_callback_address_5",
+      "__netwasm_callback_address_6",
+      "__netwasm_callback_address_7",
+      "__netwasm_callback_address_8",
+      "__netwasm_callback_address_9",
+      "__netwasm_callback_address_10",
+      "__netwasm_callback_address_11",
+      "__netwasm_callback_address_12",
+      "__netwasm_callback_address_13",
+      "__netwasm_callback_address_14",
+      "__netwasm_callback_address_15",
+      "__netwasm_callback_address_16",
+      "__netwasm_callback_address_17",
+      "__netwasm_callback_address_18",
+      "__netwasm_callback_address_19",
+      "__netwasm_callback_address_20",
+      "__netwasm_callback_address_21",
+      "__netwasm_callback_address_22",
+      "__netwasm_callback_address_23",
+      "__netwasm_callback_address_24",
+      "__netwasm_callback_address_25",
+      "__netwasm_callback_address_26",
+      "__netwasm_callback_address_27",
+      "__netwasm_callback_address_28",
+      "__netwasm_callback_address_29",
+      "__netwasm_callback_address_30",
+      "__netwasm_callback_address_31",
+      "__netwasm_callback_address_32",
+      "__netwasm_callback_address_33",
+      "__netwasm_callback_address_34",
+      "__netwasm_callback_address_35",
+      "__netwasm_callback_address_36",
+      "__netwasm_callback_address_37",
+      "__netwasm_callback_address_38",
+      "__netwasm_callback_address_39",
+      "__netwasm_callback_address_40",
+      "__netwasm_callback_address_41",
+      "__netwasm_callback_address_42",
+      "__netwasm_callback_address_43",
+      "__netwasm_callback_address_44",
+      "__netwasm_callback_address_45",
+      "__netwasm_callback_address_46",
+      "__netwasm_callback_address_47",
+      "__netwasm_callback_address_48",
+      "__netwasm_callback_address_49",
+      "__netwasm_callback_address_50",
+      "__netwasm_callback_address_51",
+      "__netwasm_callback_address_52",
+      "__netwasm_callback_address_53",
+      "__netwasm_callback_address_54",
+      "__netwasm_callback_address_55",
+      "__netwasm_callback_address_56",
+      "__netwasm_callback_address_57",
+      "netwasm_calli_i",
+      "netwasm_calli_ii",
+      "netwasm_calli_iip",
+      "netwasm_calli_pi",
+      "netwasm_calli_pii",
+      "netwasm_calli_v",
+      "netwasm_calli_vd",
+      "netwasm_calli_vf",
+      "netwasm_calli_vffff",
+      "netwasm_calli_vi",
+      "netwasm_calli_vif",
+      "netwasm_calli_vii",
+      "netwasm_calli_viii",
+      "netwasm_calli_viiii",
+      "netwasm_calli_viiiii",
+      "netwasm_calli_viiiiiiii",
+      "netwasm_calli_viiiiiiiip",
+      "netwasm_calli_viiiiip",
+      "netwasm_calli_viiip",
+      "netwasm_calli_viip",
+      "netwasm_calli_viipp",
+      "netwasm_calli_vip",
+      "netwasm_calli_vippi"
+    ],
+    "trampolines": [
+      "netwasm_calli_i",
+      "netwasm_calli_ii",
+      "netwasm_calli_iip",
+      "netwasm_calli_pi",
+      "netwasm_calli_pii",
+      "netwasm_calli_v",
+      "netwasm_calli_vd",
+      "netwasm_calli_vf",
+      "netwasm_calli_vffff",
+      "netwasm_calli_vi",
+      "netwasm_calli_vif",
+      "netwasm_calli_vii",
+      "netwasm_calli_viii",
+      "netwasm_calli_viiii",
+      "netwasm_calli_viiiii",
+      "netwasm_calli_viiiiiiii",
+      "netwasm_calli_viiiiiiiip",
+      "netwasm_calli_viiiiip",
+      "netwasm_calli_viiip",
+      "netwasm_calli_viip",
+      "netwasm_calli_viipp",
+      "netwasm_calli_vip",
+      "netwasm_calli_vippi"
+    ]
+  }
+}

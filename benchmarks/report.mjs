@@ -70,6 +70,7 @@ const runtimes = {
   'nativeaot-llvm': ['NativeAOT-LLVM', '.NET 10'],
   nativeaot: ['NativeAOT', '.NET 12'],
   netwasm: ['NetWasm', '0.17.1'],
+  'netwasm-fast': ['NetWasm', 'O3 + NetWasmGC'],
   'coreclr-r2r': ['CoreCLR R2R', '.NET 12'],
   'mono-aot': ['Mono AOT', '.NET 11'],
   'mono-interpreter': ['Mono interpreter', '.NET 11'],
@@ -122,11 +123,13 @@ ${names.map(n => {
   }).join('\n')}
 </tbody>`;
 
-// A change counts only when it is at least 5% and no round of one version overlaps the rounds of the other.
+// A change counts only when it is at least 5%, no round of one version overlaps the rounds of the other,
+// and the rounds of each version agree within 20%.
+const steady = rounds => (Math.max(...rounds) - Math.min(...rounds)) / median(rounds) <= 0.2;
 const change = (after, before) => {
   const ratio = median(after) / median(before);
   const text = ratio >= 2 ? times(ratio) : `${ratio >= 1 ? '+' : '−'}${Math.abs((ratio - 1) * 100).toFixed(0)}%`;
-  const real = Math.abs(ratio - 1) >= 0.05 && (Math.min(...after) > Math.max(...before) || Math.max(...after) < Math.min(...before));
+  const real = Math.abs(ratio - 1) >= 0.05 && steady(after) && steady(before) && (Math.min(...after) > Math.max(...before) || Math.max(...after) < Math.min(...before));
   return `<td class="${!real ? 'same' : ratio > 1 ? 'up' : 'down'}" title="${number(median(before))} → ${number(median(after))}">${text}</td>`;
 };
 const versionTable = `${header}
@@ -177,7 +180,7 @@ ${speedTable}
 </table></section>
 
 <h2 id="versions">Micro-benchmarks: Avalonia ${current} compared with ${previous}</h2>
-<p>Change in speed on the same runtime. Blue is faster, red is slower. Gray changes are below 5%, or the rounds of the two versions overlap.</p>
+<p>Change in speed on the same runtime. Blue is faster, red is slower. Gray changes are below 5%, the rounds of the two versions overlap, or the rounds of one version differ by more than 20%.</p>
 <section aria-label="Avalonia version comparison" tabindex="0"><table>
 ${versionTable}
 </table></section>
@@ -192,7 +195,7 @@ const page = fs.readFileSync(siteIndex, 'utf8');
 const [start, end] = ['<!-- benchmarks:start -->', '<!-- benchmarks:end -->'];
 if (!page.includes(start)) throw new Error(`index.html needs ${start} and ${end}`);
 fs.writeFileSync(siteIndex, page.slice(0, page.indexOf(start) + start.length) + `
-${catalogTable(catalogColumns, build => build === 'nativeaot' || build === 'nativeaot-llvm' || build === 'netwasm' ? catalogBuilds[build][0] : badge(catalogBuilds[build]))}
+${catalogTable(catalogColumns, build => ['nativeaot', 'nativeaot-llvm', 'netwasm'].includes(build) ? catalogBuilds[build][0] : badge(catalogBuilds[build]))}
 ` + page.slice(page.indexOf(end)));
 
 console.log(Object.fromEntries(ids.map((id, i) => [id, +overall[i].toFixed(3)])));
