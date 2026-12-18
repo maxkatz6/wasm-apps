@@ -42,11 +42,11 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 <td data-label=".NET"><a href="https://github.com/dotnet/dotnet/commit/ca7b43d5b624fe038ab701c4801b830261cd1ad4" title="ca7b43d5b624fe038ab701c4801b830261cd1ad4">12.0.0-alpha.1.26616.117</a></td>
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
 <td data-label="Build notes"><a href="./nativeaot/BUILD.md">BUILD.md</a></td></tr>
-<tr id="nativeaot-llvm"><th scope="row">NativeAOT-LLVM <span>Experimental</span></th><td data-label="WebGL2"><a href="./nativeaot-llvm/?RenderingMode=WebGL2">Open</a></td>
+<tr id="nativeaot-llvm"><th scope="row">NativeAOT-LLVM <span>Deprecated</span></th><td data-label="WebGL2"><a href="./nativeaot-llvm/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/dotnet/runtimelab/commit/9954350a58ede8b8eaaeb24112ca4f1e78cc527c" title="9954350a58ede8b8eaaeb24112ca4f1e78cc527c">10.0.0-rc.1.26357.1</a></td>
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
 <td data-label="Build notes"><a href="./nativeaot-llvm/BUILD.md">BUILD.md</a></td></tr>
-<tr id="netwasm"><th scope="row">NetWasm <span>Experimental</span></th><td data-label="WebGL2"><a href="./netwasm/?RenderingMode=WebGL2">Open</a></td>
+<tr id="netwasm"><th scope="row">NetWasm <span>Third party</span></th><td data-label="WebGL2"><a href="./netwasm/?RenderingMode=WebGL2">Open</a></td>
 <td data-label=".NET"><a href="https://github.com/zion-sati/NetWasm/releases/tag/v0.17.1" title="NetWasm.Sdk 0.17.1, built with .NET SDK 11.0.101">NetWasm 0.17.1</a></td>
 <td data-label="Avalonia"><a href="https://github.com/AvaloniaUI/Avalonia/commit/544998eebf83ef4682b3201b40118a5554f9a69d" title="544998eebf83ef4682b3201b40118a5554f9a69d">12.2.2</a></td>
 <td data-label="Build notes"><a href="./netwasm/BUILD.md">BUILD.md</a></td></tr>
@@ -81,9 +81,9 @@ td[data-label]::before{content:attr(data-label) "  ";font:13px system-ui;color:#
 </table></section>
 <footer><h2>Build notes</h2>
 <p>All builds use the same ControlCatalog sources from Avalonia 12.2.2, SkiaSharp 4.159.0 and HarfBuzzSharp 15.0.0.100.</p>
-<p><strong>NativeAOT</strong> &nbsp; Uses a patched browser host and a compiler workaround for two file I/O methods.</p>
-<p><strong>NativeAOT-LLVM</strong> &nbsp; An experimental compiler from dotnet/runtimelab, based on .NET 10. Avalonia.Browser is compiled from unmodified sources with the compiler's JS interop generator. The app rarely stops at random. Reload the page to continue.</p>
-<p><strong>NetWasm</strong> &nbsp; A separate .NET to WebAssembly compiler, with a patched Avalonia.Browser. Its ComboBox page crashes and some input handlers fail. The build notes list the open issues.</p>
+<p><strong>NativeAOT</strong> &nbsp; The official .NET 12 NativeAOT browser target, still experimental. Uses a patched browser host and a compiler workaround for two file I/O methods.</p>
+<p><strong>NativeAOT-LLVM</strong> &nbsp; An experimental compiler from dotnet/runtimelab, based on .NET 10 and now deprecated. Avalonia.Browser is compiled from unmodified sources with the compiler's JS interop generator. The app rarely stops at random. Reload the page to continue.</p>
+<p><strong>NetWasm</strong> &nbsp; A third-party .NET to WebAssembly compiler and runtime, not supported by Microsoft, with a patched Avalonia.Browser. Its ComboBox page crashes and some input handlers fail. The build notes list the open issues.</p>
 <p><strong>NetWasm NetWasmGC</strong> &nbsp; The same build with NetWasm's performance-oriented garbage collector instead of the default, which is built for small size.</p>
 <p><strong>Mono MT + AOT</strong> &nbsp; Requires cross-origin isolation for browser threads and starts with a pool of 16 workers.</p>
 </footer></main></html>

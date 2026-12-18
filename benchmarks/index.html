@@ -33,6 +33,16 @@ tbody th span{display:inline;background:#edf2fa;color:#435a7a;padding:2px 7px;bo
 <li><strong>Interpreters are much slower.</strong> The Mono interpreter runs at 0.29 times the speed of Mono AOT. The CoreCLR interpreter runs at 0.06 times.</li>
 <li><strong>Avalonia 12.2.2 is much faster than 12.0.5 in a few areas.</strong> Hit tests are 24 to 79 times faster. Transform animations gain 19% to 57% on every runtime except the CoreCLR interpreter. Dispatcher posts are 2 to 15 times faster, with the same exception. Layout resize is 5% to 11% slower on four runtimes.</li>
 </ul>
+<h2 id="status">Runtime status</h2>
+<p>The runtimes differ in support, which matters as much as speed.</p>
+<ul>
+<li><strong>CoreCLR ReadyToRun, .NET 12:</strong> official, and the default for .NET 12 browser apps.</li>
+<li><strong>CoreCLR interpreter, .NET 12:</strong> official but opt-in. It does not represent the .NET 12 runtime as shipped. ReadyToRun apps use it only for code that has no precompiled version.</li>
+<li><strong>NativeAOT, .NET 12:</strong> official but experimental. Browser builds with the daily SDK still need local patches.</li>
+<li><strong>Mono AOT and Mono interpreter, .NET 11:</strong> official in .NET 11, where the interpreter is the default and AOT is opt-in. .NET 12 removes Mono.</li>
+<li><strong>NativeAOT-LLVM, .NET 10:</strong> an experimental compiler from dotnet/runtimelab, now deprecated. It exists only for .NET 10.</li>
+<li><strong>NetWasm:</strong> a third-party compiler and runtime that replaces the .NET runtime. It is not supported by Microsoft and is not stable with Avalonia yet. See the known limits below.</li>
+</ul>
 
 <h2 id="controlcatalog">ControlCatalog: startup, size and memory</h2>
 <p>The published ControlCatalog builds with Avalonia 12.2.2, opened with WebGL2 over an emulated 100 Mbps connection. Median of 5 rounds. Lower is better, the best value in each column is bold.</p>

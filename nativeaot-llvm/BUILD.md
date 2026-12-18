@@ -1,6 +1,6 @@
 # ControlCatalog 12.2.2 with NativeAOT-LLVM on .NET 10
 
-A Release build of ControlCatalog compiled to one WebAssembly module with [NativeAOT-LLVM](https://github.com/dotnet/runtimelab/tree/feature/NativeAOT-LLVM), built on Windows on December 17, 2026. NativeAOT-LLVM is an experimental compiler from dotnet/runtimelab. It is not the NativeAOT browser target of .NET 12 used in [nativeaot](../nativeaot/BUILD.md).
+A Release build of ControlCatalog compiled to one WebAssembly module with [NativeAOT-LLVM](https://github.com/dotnet/runtimelab/tree/feature/NativeAOT-LLVM), built on Windows on December 17, 2026. NativeAOT-LLVM is an experimental compiler from dotnet/runtimelab, now deprecated. It is not the NativeAOT browser target of .NET 12 used in [nativeaot](../nativeaot/BUILD.md).
 
 WebGL2 and Software2D both work. No C# source changes were needed.
 
